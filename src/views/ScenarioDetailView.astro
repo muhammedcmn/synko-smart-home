@@ -1,0 +1,325 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import type { Lang } from '../utils/i18n';
+import { getRouteUrl, getFullUrl, withBase, ROUTE_MAP } from '../utils/i18n';
+import type { Dictionary } from '../data/tr';
+import { SHARED_IMAGES } from '../data/catalog';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+const defaultScale = t.scenario.scales[0];
+
+const galleryItems = [
+  {
+    id: 'hub',
+    src: SHARED_IMAGES.heroHub,
+    label: 'SYNKO HUB',
+    alt: lang === 'tr' ? 'SYNKO HUB ana kontrol paneli' : 'SYNKO HUB central control panel',
+  },
+  {
+    id: 'camera',
+    src: SHARED_IMAGES.prodCamera,
+    label: lang === 'tr' ? '4K Kamera' : '4K Camera',
+    alt: lang === 'tr' ? 'SYNKO 4K iç mekân güvenlik kamerası' : 'SYNKO 4K indoor security camera',
+  },
+  {
+    id: 'lock',
+    src: SHARED_IMAGES.prodLock,
+    label: lang === 'tr' ? 'Akıllı Kilit' : 'Smart Lock',
+    alt: lang === 'tr' ? 'SYNKO parmak izi okuyuculu kapı kilidi' : 'SYNKO fingerprint smart door lock',
+  },
+  {
+    id: 'sensor',
+    src: SHARED_IMAGES.prodSensor,
+    label: lang === 'tr' ? 'Hareket' : 'Motion',
+    alt: lang === 'tr' ? 'SYNKO kablosuz hareket sensörü' : 'SYNKO wireless motion sensor',
+  },
+  {
+    id: 'smoke',
+    src: SHARED_IMAGES.prodSmoke,
+    label: lang === 'tr' ? 'Duman' : 'Smoke',
+    alt: lang === 'tr' ? 'SYNKO optik duman dedektörü' : 'SYNKO optical smoke detector',
+  },
+];
+
+const relatedImages = [
+  SHARED_IMAGES.livingRoom,
+  SHARED_IMAGES.dashboardTablet,
+  SHARED_IMAGES.bedroomMinimal,
+];
+
+const bundleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `SYNKO ${t.scenario.title}`,
+  description: t.scenario.subtitle,
+  url: getFullUrl(ROUTE_MAP.scenarioSecurity[lang]),
+  brand: { '@type': 'Brand', name: 'SYNKO' },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'EUR',
+    price: defaultScale.price,
+    availability: 'https://schema.org/InStock',
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  routeKey="scenarioSecurity"
+  t={t}
+  title={t.meta.scenarioTitle}
+  description={t.meta.scenarioDesc}
+  schema={bundleSchema}
+>
+  <!-- Top Detail Split (Matches SYNKO Desktop & Mobile Grid Board) -->
+  <section class="bg-[var(--color-surface)] pt-6 pb-[var(--section-py-lg)]">
+    <div class="synko-container">
+      <nav aria-label={t.nav.breadcrumbLabel} class="mb-6">
+        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-[var(--color-muted-on-light)]">
+          <li><a href={getRouteUrl('home', lang)} class="text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">{t.scenario.breadcrumb[0]}</a></li>
+          <li aria-hidden="true">&gt;</li>
+          <li>{t.scenario.breadcrumb[1]}</li>
+          <li aria-hidden="true">&gt;</li>
+          <li aria-current="page" class="font-semibold text-[var(--color-ink)]">{t.scenario.breadcrumb[2]}</li>
+        </ol>
+      </nav>
+
+      <div class="synko-grid-12 items-start gap-y-12">
+        <!-- Left Specification Table -->
+        <div class="space-y-6 md:col-span-6 lg:col-span-6">
+          <div class="flex items-baseline justify-between border-b border-[var(--color-border)] pb-4">
+            <span class="synko-label text-[var(--color-muted-on-light)]">{t.scenario.code}</span>
+            <span class="synko-label text-[var(--color-ink)]">SYNKO</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="synko-h2 m-0 text-[var(--color-ink)]">{t.scenario.title}</h1>
+            <p class="m-0 max-w-xl text-sm leading-relaxed text-[var(--color-muted-on-light)]">
+              {t.scenario.subtitle}
+            </p>
+          </div>
+
+          <!-- Interactive Home Scale Selector -->
+          <div class="space-y-2.5 pt-2">
+            <span class="synko-label block text-[var(--color-ink)]">{t.scenario.scaleLabel}</span>
+            <div
+              id="scale-selector"
+              data-scales={JSON.stringify(t.scenario.scales)}
+              class="grid grid-cols-1 gap-2 sm:grid-cols-3"
+              role="group"
+              aria-label={t.scenario.scaleLabel}
+            >
+              {t.scenario.scales.map((sc, i) => (
+                <button
+                  type="button"
+                  data-scale-btn={sc.id}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'min-h-[44px] cursor-pointer border px-3 py-2 text-left text-xs font-medium transition-colors',
+                    i === 0
+                      ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-surface)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]',
+                  ]}
+                >
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Complete Spec Table -->
+          <dl class="m-0 divide-y divide-[var(--color-border)] border-t border-b border-[var(--color-border)] text-sm">
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.bundle}</dt>
+              <dd class="m-0 font-medium text-[var(--color-ink)] sm:col-span-8">{t.scenario.specs.bundleVal}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.devices}</dt>
+              <dd id="spec-devices" class="m-0 text-[var(--color-ink)] sm:col-span-8">{defaultScale.devices}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.systemType}</dt>
+              <dd class="m-0 text-[var(--color-ink)] sm:col-span-8">{t.scenario.specs.systemTypeVal}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.coverage}</dt>
+              <dd id="spec-coverage" class="m-0 text-[var(--color-ink)] sm:col-span-8">{defaultScale.coverage}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.connectivity}</dt>
+              <dd class="m-0 text-[var(--color-ink)] sm:col-span-8">{t.scenario.specs.connectivityVal}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.installation}</dt>
+              <dd class="m-0 text-[var(--color-ink)] sm:col-span-8">{t.scenario.specs.installationVal}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12">
+              <dt class="font-medium text-[var(--color-muted-on-light)] sm:col-span-4">{t.scenario.specs.availability}</dt>
+              <dd class="m-0 text-[var(--color-ink)] sm:col-span-8">{t.scenario.specs.availabilityVal}</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:items-baseline">
+              <dt class="synko-label font-semibold text-[var(--color-ink)] sm:col-span-4">{t.scenario.specs.setPrice}</dt>
+              <dd id="spec-price" class="m-0 text-2xl font-semibold tabular-nums text-[var(--color-ink)] sm:col-span-8">
+                € {defaultScale.price}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <Button href={`${getRouteUrl('contact', lang)}?topic=security`} variant="solid-dark">
+              {t.scenario.ctaPrimary}
+            </Button>
+            <Button href={getRouteUrl('shop', lang)} variant="outline-light">
+              {t.scenario.ctaSecondary}
+            </Button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Gallery Showcase -->
+        <div class="space-y-4 md:col-span-6 lg:col-span-6">
+          <div class="aspect-square w-full overflow-hidden bg-[var(--color-surface-subtle)]">
+            {galleryItems.map((item, i) => (
+              <div data-gallery-main={item.id} class={i === 0 ? 'h-full w-full' : 'hidden h-full w-full'}>
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={900}
+                  height={900}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 sm:gap-3" role="group" aria-label={lang === 'tr' ? 'Paket görselleri' : 'Bundle gallery'}>
+            {galleryItems.map((item, i) => (
+              <button
+                type="button"
+                data-gallery-thumb={item.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                class:list={[
+                  'flex min-h-[60px] cursor-pointer flex-col items-center gap-1 border bg-[var(--color-surface-subtle)] p-1 transition-colors',
+                  i === 0 ? 'border-[var(--color-ink)]' : 'border-transparent hover:border-[var(--color-border)]',
+                ]}
+              >
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  width={140}
+                  height={140}
+                  loading="lazy"
+                  class="aspect-square w-full object-cover"
+                />
+                <span class="hidden truncate text-[10px] font-medium text-[var(--color-ink)] sm:block">
+                  {item.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Scenarios (3-Col Monochrome Editorial Cards) -->
+  <section class="bg-[var(--color-ink)] text-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
+    <div class="synko-container space-y-10">
+      <div class="flex items-end justify-between border-b border-[var(--color-border-dark)] pb-5">
+        <h2 class="synko-h3 m-0">{t.scenario.relatedTitle}</h2>
+        <span class="synko-label text-[var(--color-muted-on-dark)]">SYNKO</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {t.scenario.related.map((rel, i) => (
+          <article class="group flex flex-col justify-between border border-[var(--color-border-dark)] bg-[#1C1D20]">
+            <div class="aspect-[4/3] overflow-hidden bg-[#242528]">
+              <Image
+                src={relatedImages[i]}
+                alt={rel.title}
+                width={720}
+                height={540}
+                loading="lazy"
+                class="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between gap-5 p-6">
+              <div class="space-y-2">
+                <div class="flex items-baseline justify-between">
+                  <span class="synko-label text-[var(--color-muted-on-dark)]">{rel.code}</span>
+                  <span class="text-sm font-semibold tabular-nums">{rel.price}</span>
+                </div>
+                <h3 class="synko-h4 m-0">{rel.title}</h3>
+                <p class="m-0 text-sm text-[var(--color-muted-on-dark)]">{rel.desc}</p>
+              </div>
+              <Button href={withBase(rel.href)} variant="outline-dark" class="w-full">
+                {t.scenario.ctaSecondary}
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Interactive Home Scale Selector
+  const scaleContainer = document.getElementById('scale-selector');
+  const scaleBtns = document.querySelectorAll<HTMLButtonElement>('[data-scale-btn]');
+  if (scaleContainer) {
+    const scales = JSON.parse(scaleContainer.dataset.scales || '[]') as {
+      id: string;
+      price: number;
+      coverage: string;
+      devices: string;
+    }[];
+    const devicesEl = document.getElementById('spec-devices');
+    const coverageEl = document.getElementById('spec-coverage');
+    const priceEl = document.getElementById('spec-price');
+
+    scaleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = scales.find((s) => s.id === btn.dataset.scaleBtn);
+        if (!found) return;
+        scaleBtns.forEach((b) => {
+          const active = b.dataset.scaleBtn === found.id;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('border-[var(--color-ink)]', active);
+          b.classList.toggle('bg-[var(--color-ink)]', active);
+          b.classList.toggle('text-[var(--color-surface)]', active);
+          b.classList.toggle('border-[var(--color-border)]', !active);
+          b.classList.toggle('bg-[var(--color-surface)]', !active);
+          b.classList.toggle('text-[var(--color-ink)]', !active);
+        });
+        if (devicesEl) devicesEl.textContent = found.devices;
+        if (coverageEl) coverageEl.textContent = found.coverage;
+        if (priceEl) priceEl.textContent = `€ ${found.price}`;
+      });
+    });
+  }
+
+  // Interactive Thumbnail Gallery
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
+  const mains = document.querySelectorAll<HTMLElement>('[data-gallery-main]');
+  thumbs.forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      const target = thumb.dataset.galleryThumb;
+      mains.forEach((m) => m.classList.toggle('hidden', m.dataset.galleryMain !== target));
+      thumbs.forEach((tb) => {
+        const active = tb.dataset.galleryThumb === target;
+        tb.setAttribute('aria-pressed', String(active));
+        tb.classList.toggle('border-[var(--color-ink)]', active);
+        tb.classList.toggle('border-transparent', !active);
+      });
+    });
+  });
+</script>
