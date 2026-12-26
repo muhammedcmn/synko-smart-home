@@ -1,0 +1,17 @@
+# Build & Dependencies
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+
+# Local raw / large deliverables
+raw-assets/
+deliverables/
+lighthouse-reports/
+
+# Environment & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
