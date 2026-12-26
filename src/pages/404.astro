@@ -1,0 +1,173 @@
+---
+import '../styles/global.css';
+import { withBase, getRouteUrl } from '../utils/i18n';
+import SynkoMark from '../components/SynkoMark.astro';
+import Button from '../components/Button.astro';
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — SYNKO Smart Home</title>
+    <meta name="description" content="Sayfa bulunamadı / Page not found — SYNKO Smart Home." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body class="flex min-h-screen flex-col justify-between bg-[var(--color-ink)] text-[var(--color-surface)]">
+    <!-- Minimal Monochrome Top Bar -->
+    <header class="border-b border-[var(--color-border-dark)]">
+      <div class="synko-container flex h-[var(--header-height)] items-center justify-between">
+        <a
+          href={getRouteUrl('home', 'tr')}
+          class="inline-flex min-h-[44px] items-center gap-2.5 text-[var(--color-surface)] no-underline hover:opacity-80"
+        >
+          <SynkoMark class="h-5 w-5" />
+          <span class="text-sm font-semibold tracking-[0.14em] uppercase">SYNKO</span>
+        </a>
+
+        <div class="flex border border-[var(--color-border-dark)]" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            id="err-lang-tr"
+            aria-pressed="true"
+            class="min-h-[44px] min-w-[44px] cursor-pointer border-0 bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-ink)]"
+          >
+            TR
+          </button>
+          <button
+            type="button"
+            id="err-lang-en"
+            aria-pressed="false"
+            class="min-h-[44px] min-w-[44px] cursor-pointer border-0 bg-transparent px-3 text-xs font-semibold text-[var(--color-surface)]"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 404 Content -->
+    <main id="main-content" class="synko-container py-16 md:py-24">
+      <div class="synko-grid-12 items-end gap-y-10">
+        <div class="md:col-span-6 lg:col-span-7">
+          <p class="synko-label m-0 mb-4 text-[var(--color-muted-on-dark)]">ERROR / HATA</p>
+          <h1 class="m-0 text-[clamp(6rem,20vw,16rem)] leading-[0.82] font-medium tracking-[-0.04em] text-[var(--color-surface)] tabular-nums">
+            404
+          </h1>
+        </div>
+
+        <div class="space-y-6 md:col-span-6 lg:col-span-5">
+          <h2 id="err-title" class="synko-h3 m-0 text-[var(--color-surface)]">
+            Sayfa bulunamadı.
+          </h2>
+          <p id="err-body" class="m-0 max-w-md text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
+            Aradığınız sayfa taşınmış, silinmiş veya bağlantı adresi hatalı olabilir. Aşağıdaki bağlantılardan akıllı ev ekosistemine geri dönebilirsiniz.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <Button id="err-home-btn" href={getRouteUrl('home', 'tr')} variant="solid-light">
+              Ana Sayfaya Dön
+            </Button>
+            <Button id="err-eco-btn" href={getRouteUrl('ecosystem', 'tr')} variant="outline-dark">
+              Ekosistem
+            </Button>
+            <Button id="err-shop-btn" href={getRouteUrl('shop', 'tr')} variant="outline-dark">
+              Mağaza
+            </Button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="border-t border-[var(--color-border-dark)] py-6">
+      <div class="synko-container flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-muted-on-dark)]">
+        <span>SYNKO Smart Home</span>
+        <span>© 2026</span>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{
+      trHome: getRouteUrl('home', 'tr'),
+      enHome: getRouteUrl('home', 'en'),
+      trEco: getRouteUrl('ecosystem', 'tr'),
+      enEco: getRouteUrl('ecosystem', 'en'),
+      trShop: getRouteUrl('shop', 'tr'),
+      enShop: getRouteUrl('shop', 'en'),
+    }}>
+      const copy = {
+        tr: {
+          title: 'Sayfa bulunamadı.',
+          body: 'Aradığınız sayfa taşınmış, silinmiş veya bağlantı adresi hatalı olabilir. Aşağıdaki bağlantılardan akıllı ev ekosistemine geri dönebilirsiniz.',
+          home: 'Ana Sayfaya Dön',
+          eco: 'Ekosistem',
+          shop: 'Mağaza',
+          homeUrl: trHome,
+          ecoUrl: trEco,
+          shopUrl: trShop,
+        },
+        en: {
+          title: 'Page not found.',
+          body: 'The page you are looking for may have been moved, removed, or the URL may be incorrect. Return to the smart home ecosystem below.',
+          home: 'Back to Home',
+          eco: 'Ecosystem',
+          shop: 'Shop',
+          homeUrl: enHome,
+          ecoUrl: enEco,
+          shopUrl: enShop,
+        },
+      };
+
+      const btnTr = document.getElementById('err-lang-tr');
+      const btnEn = document.getElementById('err-lang-en');
+      const titleEl = document.getElementById('err-title');
+      const bodyEl = document.getElementById('err-body');
+      const homeBtn = document.getElementById('err-home-btn');
+      const ecoBtn = document.getElementById('err-eco-btn');
+      const shopBtn = document.getElementById('err-shop-btn');
+
+      function applyLang(l) {
+        const c = copy[l];
+        document.documentElement.lang = l;
+        if (titleEl) titleEl.textContent = c.title;
+        if (bodyEl) bodyEl.textContent = c.body;
+        if (homeBtn) {
+          homeBtn.setAttribute('href', c.homeUrl);
+          const span = homeBtn.querySelector('span');
+          if (span) span.textContent = c.home;
+        }
+        if (ecoBtn) {
+          ecoBtn.setAttribute('href', c.ecoUrl);
+          const span = ecoBtn.querySelector('span');
+          if (span) span.textContent = c.eco;
+        }
+        if (shopBtn) {
+          shopBtn.setAttribute('href', c.shopUrl);
+          const span = shopBtn.querySelector('span');
+          if (span) span.textContent = c.shop;
+        }
+        const isTr = l === 'tr';
+        btnTr?.setAttribute('aria-pressed', String(isTr));
+        btnEn?.setAttribute('aria-pressed', String(!isTr));
+        if (btnTr) {
+          btnTr.classList.toggle('bg-[var(--color-surface)]', isTr);
+          btnTr.classList.toggle('text-[var(--color-ink)]', isTr);
+          btnTr.classList.toggle('bg-transparent', !isTr);
+          btnTr.classList.toggle('text-[var(--color-surface)]', !isTr);
+        }
+        if (btnEn) {
+          btnEn.classList.toggle('bg-[var(--color-surface)]', !isTr);
+          btnEn.classList.toggle('text-[var(--color-ink)]', !isTr);
+          btnEn.classList.toggle('bg-transparent', isTr);
+          btnEn.classList.toggle('text-[var(--color-surface)]', isTr);
+        }
+      }
+
+      if (window.location.pathname.includes('/en/')) {
+        applyLang('en');
+      }
+      btnTr?.addEventListener('click', () => applyLang('tr'));
+      btnEn?.addEventListener('click', () => applyLang('en'));
+    </script>
+  </body>
+</html>

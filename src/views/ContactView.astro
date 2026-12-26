@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import type { Lang } from '../utils/i18n';
+import { getRouteUrl, getFullUrl, ROUTE_MAP } from '../utils/i18n';
+import type { Dictionary } from '../data/tr';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: t.meta.contactTitle,
+  description: t.meta.contactDesc,
+  url: getFullUrl(ROUTE_MAP.contact[lang]),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  routeKey="contact"
+  t={t}
+  title={t.meta.contactTitle}
+  description={t.meta.contactDesc}
+  schema={contactSchema}
+>
+  <section class="bg-[var(--color-surface)] pt-6 pb-[var(--section-py-lg)]">
+    <div class="synko-container">
+      <nav aria-label={t.nav.breadcrumbLabel} class="mb-6">
+        <ol class="m-0 flex list-none items-center gap-2 p-0 text-xs text-[var(--color-muted-on-light)]">
+          <li><a href={getRouteUrl('home', lang)} class="text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">{t.contact.breadcrumb[0]}</a></li>
+          <li aria-hidden="true">&gt;</li>
+          <li aria-current="page" class="font-semibold text-[var(--color-ink)]">{t.contact.breadcrumb[1]}</li>
+        </ol>
+      </nav>
+
+      <div class="synko-grid-12 gap-y-12 border-t border-[var(--color-border)] pt-10">
+        <!-- Left Info Column -->
+        <div class="space-y-10 md:col-span-6 lg:col-span-5">
+          <div class="space-y-4">
+            <h1 class="synko-h2 m-0 text-[var(--color-ink)]">{t.contact.title}</h1>
+            <p class="m-0 max-w-md text-sm leading-relaxed text-[var(--color-muted-on-light)]">
+              {t.contact.subtitle}
+            </p>
+          </div>
+
+          <dl class="m-0 divide-y divide-[var(--color-border)] border-t border-b border-[var(--color-border)] text-sm">
+            <div class="py-4">
+              <dt class="synko-label text-[var(--color-muted-on-light)]">{t.contact.emailLabel}</dt>
+              <dd class="m-0 mt-1">
+                <a href={`mailto:${t.contact.email}`} class="font-medium text-[var(--color-ink)] no-underline hover:underline">
+                  {t.contact.email}
+                </a>
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="synko-label text-[var(--color-muted-on-light)]">{t.contact.phoneLabel}</dt>
+              <dd class="m-0 mt-1 font-medium text-[var(--color-ink)]">{t.contact.phone}</dd>
+            </div>
+            <div class="py-4">
+              <dt class="synko-label text-[var(--color-muted-on-light)]">{t.contact.locationsLabel}</dt>
+              <dd class="m-0 mt-1 font-medium text-[var(--color-ink)]">{t.contact.locations}</dd>
+            </div>
+            <div class="py-4">
+              <dt class="synko-label text-[var(--color-muted-on-light)]">{t.contact.hoursLabel}</dt>
+              <dd class="m-0 mt-1 text-[var(--color-ink)]">{t.contact.hours}</dd>
+            </div>
+          </dl>
+
+          <div class="border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-5">
+            <p class="synko-label m-0 text-[var(--color-ink)]">{t.contact.noteTitle}</p>
+            <p class="mt-2 mb-0 text-xs leading-relaxed text-[var(--color-muted-on-light)]">
+              {t.contact.noteText}
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Validated Form Column -->
+        <div class="md:col-span-6 lg:col-span-6 lg:col-start-7">
+          <div class="border border-[var(--color-ink)] bg-[var(--color-surface)] p-6 sm:p-10">
+            <ContactForm t={t} variant="light" compact={false} formId={`contact-page-form-${lang}`} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
