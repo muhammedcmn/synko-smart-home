@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../utils/i18n';
+import { getRouteUrl } from '../utils/i18n';
+import type { Dictionary } from '../data/tr';
+import { SHARED_IMAGES } from '../data/catalog';
+import ContactForm from './ContactForm.astro';
+import SynkoMark from './SynkoMark.astro';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<footer class="bg-[var(--color-ink)] text-[var(--color-surface)]">
+  <div class="synko-container pt-16 pb-10 md:pt-24">
+    <!-- Top Contact & Brand Row -->
+    <div class="synko-grid-12 gap-y-12 border-b border-[var(--color-border-dark)] pb-14">
+      <div class="flex flex-col justify-between gap-10 md:col-span-6 lg:col-span-5">
+        <div class="flex items-end gap-4">
+          <div class="h-20 w-20 shrink-0 overflow-hidden bg-[#242528]">
+            <Image
+              src={SHARED_IMAGES.livingRoom}
+              alt={lang === 'tr' ? 'SYNKO mimari yaşam alanı' : 'SYNKO architectural living space'}
+              width={160}
+              height={160}
+              class="h-full w-full object-cover grayscale"
+              loading="lazy"
+            />
+          </div>
+          <span class="text-2xl font-medium tracking-[0.04em] uppercase">SYNKO</span>
+        </div>
+
+        <ul class="m-0 list-none space-y-1.5 p-0 text-xs text-[var(--color-muted-on-dark)]">
+          {t.footer.pillars.map((pillar) => (
+            <li>{pillar}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-6 lg:col-span-6 lg:col-start-7">
+        <div class="mb-6 flex items-center justify-between">
+          <span class="synko-label text-[var(--color-muted-on-dark)]">{t.footer.getInTouch}</span>
+          <SynkoMark class="h-5 w-5 text-[var(--color-surface)]" />
+        </div>
+        <ContactForm t={t} variant="dark" compact={true} formId={`footer-form-${lang}`} />
+      </div>
+    </div>
+
+    <!-- Lower Utility Row -->
+    <div class="synko-grid-12 gap-y-10 py-12">
+      <div class="space-y-2 md:col-span-6 lg:col-span-5">
+        <p class="synko-label m-0 text-[var(--color-muted-on-dark)]">{t.footer.getInTouch}</p>
+        <p class="m-0 text-sm">
+          <a
+            href={`mailto:${t.contact.email}`}
+            class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline"
+          >
+            {t.contact.email}
+          </a>
+        </p>
+        <p class="m-0 text-sm text-[var(--color-muted-on-dark)]">{t.footer.location}</p>
+        <p class="m-0 max-w-xs text-xs text-[var(--color-muted-on-dark)]">{t.footer.tagline}</p>
+      </div>
+
+      <div class="md:col-span-3 lg:col-span-2 lg:col-start-7">
+        <p class="synko-label m-0 mb-3 text-[var(--color-muted-on-dark)]">{t.footer.exploreTitle}</p>
+        <ul class="m-0 list-none space-y-1 p-0 text-sm">
+          <li>
+            <a href={getRouteUrl('home', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+              {t.footer.links.home}
+            </a>
+          </li>
+          <li>
+            <a href={getRouteUrl('ecosystem', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+              {t.footer.links.ecosystem}
+            </a>
+          </li>
+          <li>
+            <a href={getRouteUrl('shop', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+              {t.footer.links.shop}
+            </a>
+          </li>
+          <li>
+            <a href={getRouteUrl('scenarioSecurity', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+              {t.footer.links.security}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 lg:col-span-2">
+        <p class="synko-label m-0 mb-3 text-[var(--color-muted-on-dark)]">{t.footer.infoTitle}</p>
+        <ul class="m-0 list-none space-y-1 p-0 text-sm">
+          <li>
+            <a href={`${getRouteUrl('home', lang)}#faq`} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+              {t.footer.links.faq}
+            </a>
+          </li>
+          <li>
+            <a href={getRouteUrl('contact', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+              {t.footer.links.contact}
+            </a>
+          </li>
+          <li>
+            <a href={getRouteUrl('ecosystem', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-dark)] no-underline hover:text-[var(--color-surface)]">
+              {t.footer.links.privacy}
+            </a>
+          </li>
+          <li>
+            <a href={getRouteUrl('contact', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-dark)] no-underline hover:text-[var(--color-surface)]">
+              {t.footer.links.terms}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Oversized Watermark -->
+    <div class="flex flex-col justify-between gap-4 border-t border-[var(--color-border-dark)] pt-8 md:flex-row md:items-end">
+      <p
+        class="m-0 text-[clamp(3.75rem,11vw,9.5rem)] leading-[0.82] font-medium tracking-[-0.03em] text-[var(--color-surface)] uppercase select-none"
+        aria-hidden="true"
+      >
+        SYNKO
+      </p>
+      <div class="space-y-1 text-left text-xs text-[var(--color-muted-on-dark)] md:text-right">
+        <p class="m-0">
+          <a
+            href="https://www.behance.net/gallery/259161539/SYNKO-Smart-Home-Website-Dashboard"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--color-muted-on-dark)] underline-offset-4 hover:text-[var(--color-surface)] hover:underline"
+          >
+            {t.footer.credit}
+          </a>
+        </p>
+        <p class="m-0">{t.footer.copyright}</p>
+      </div>
+    </div>
+  </div>
+</footer>

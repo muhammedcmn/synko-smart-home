@@ -1,0 +1,243 @@
+---
+import type { Lang, RouteKey } from '../utils/i18n';
+import { getRouteUrl, getAlternateUrl } from '../utils/i18n';
+import type { Dictionary } from '../data/tr';
+import SynkoMark from './SynkoMark.astro';
+
+interface Props {
+  lang: Lang;
+  routeKey: RouteKey;
+  t: Dictionary;
+}
+
+const { lang, routeKey, t } = Astro.props;
+
+const navItems: { key: RouteKey; label: string }[] = [
+  { key: 'ecosystem', label: t.nav.ecosystem },
+  { key: 'shop', label: t.nav.shop },
+  { key: 'scenarioSecurity', label: t.nav.scenario },
+  { key: 'contact', label: t.nav.contact },
+];
+
+const trUrl = getAlternateUrl(routeKey, 'tr');
+const enUrl = getAlternateUrl(routeKey, 'en');
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-sm">
+  <div class="synko-container flex h-[var(--header-height)] items-center justify-between gap-4">
+    <!-- Left Brand Wordmark -->
+    <a
+      href={getRouteUrl('home', lang)}
+      class="inline-flex min-h-[44px] items-center gap-2.5 text-[var(--color-ink)] no-underline transition-opacity hover:opacity-75"
+      aria-label={`SYNKO — ${t.nav.home}`}
+    >
+      <SynkoMark class="h-5 w-5" />
+      <span class="text-sm font-semibold tracking-[0.14em] uppercase">SYNKO</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-6 md:flex" aria-label={lang === 'tr' ? 'Ana navigasyon' : 'Main navigation'}>
+      <ul class="m-0 flex list-none items-center gap-6 p-0">
+        {navItems.map((item) => {
+          const active = routeKey === item.key;
+          return (
+            <li>
+              <a
+                href={getRouteUrl(item.key, lang)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'relative inline-flex min-h-[44px] items-center text-[15px] font-medium tracking-[-0.02em] no-underline transition-colors',
+                  active
+                    ? 'text-[var(--color-ink)] after:absolute after:right-0 after:bottom-2 after:left-0 after:h-[1.5px] after:bg-[var(--color-ink)]'
+                    : 'text-[var(--color-muted-on-light)] hover:text-[var(--color-ink)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <!-- Bilingual Switcher (Preserves Current Page) -->
+      <div
+        class="ml-2 flex items-center border border-[var(--color-border)]"
+        role="group"
+        aria-label={t.nav.langSwitchLabel}
+      >
+        <a
+          href={trUrl}
+          hreflang="tr"
+          aria-current={lang === 'tr' ? 'true' : undefined}
+          class:list={[
+            'inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-xs font-semibold tracking-[0.06em] no-underline transition-colors',
+            lang === 'tr'
+              ? 'bg-[var(--color-ink)] text-[var(--color-surface)]'
+              : 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]',
+          ]}
+        >
+          TR
+        </a>
+        <a
+          href={enUrl}
+          hreflang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class:list={[
+            'inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-xs font-semibold tracking-[0.06em] no-underline transition-colors',
+            lang === 'en'
+              ? 'bg-[var(--color-ink)] text-[var(--color-surface)]'
+              : 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+    </nav>
+
+    <!-- Mobile Controls: Compact Lang + Hamburger -->
+    <div class="flex items-center gap-2 md:hidden">
+      <a
+        href={lang === 'tr' ? enUrl : trUrl}
+        hreflang={lang === 'tr' ? 'en' : 'tr'}
+        aria-label={t.nav.langSwitchLabel}
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--color-border)] px-3 text-xs font-semibold tracking-[0.06em] text-[var(--color-ink)] no-underline hover:bg-[var(--color-surface-subtle)]"
+      >
+        {lang === 'tr' ? 'EN' : 'TR'}
+      </a>
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        aria-label={t.nav.menuOpen}
+        data-open-label={t.nav.menuOpen}
+        data-close-label={t.nav.menuClose}
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--color-ink)] bg-transparent text-[var(--color-ink)] transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--color-surface)]"
+      >
+        <svg id="icon-hamburger" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Full-Width Drawer (Matches SYNKO 390px Monochrome Design) -->
+  <div
+    id="mobile-menu-drawer"
+    hidden
+    class="border-t border-[var(--color-border)] bg-[var(--color-surface)] md:hidden"
+  >
+    <nav class="synko-container flex flex-col py-6" aria-label={lang === 'tr' ? 'Mobil navigasyon' : 'Mobile navigation'}>
+      <ul class="m-0 flex list-none flex-col divide-y divide-[var(--color-border)] p-0">
+        <li>
+          <a
+            href={getRouteUrl('home', lang)}
+            aria-current={routeKey === 'home' ? 'page' : undefined}
+            class:list={[
+              'flex min-h-[52px] items-center justify-between text-xl font-medium tracking-[-0.02em] no-underline',
+              routeKey === 'home' ? 'text-[var(--color-ink)] font-semibold' : 'text-[var(--color-muted-on-light)]',
+            ]}
+          >
+            <span>{t.nav.home}</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+        {navItems.map((item) => {
+          const active = routeKey === item.key;
+          return (
+            <li>
+              <a
+                href={getRouteUrl(item.key, lang)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-[52px] items-center justify-between text-xl font-medium tracking-[-0.02em] no-underline',
+                  active ? 'text-[var(--color-ink)] font-semibold' : 'text-[var(--color-muted-on-light)]',
+                ]}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-5">
+        <span class="synko-label text-[var(--color-muted-on-light)]">{t.nav.langSwitchLabel}</span>
+        <div class="flex border border-[var(--color-border)]">
+          <a
+            href={trUrl}
+            hreflang="tr"
+            class:list={[
+              'inline-flex min-h-[44px] min-w-[52px] items-center justify-center text-xs font-semibold tracking-[0.06em] no-underline',
+              lang === 'tr' ? 'bg-[var(--color-ink)] text-[var(--color-surface)]' : 'text-[var(--color-ink)]',
+            ]}
+          >
+            TR
+          </a>
+          <a
+            href={enUrl}
+            hreflang="en"
+            class:list={[
+              'inline-flex min-h-[44px] min-w-[52px] items-center justify-center text-xs font-semibold tracking-[0.06em] no-underline',
+              lang === 'en' ? 'bg-[var(--color-ink)] text-[var(--color-surface)]' : 'text-[var(--color-ink)]',
+            ]}
+          >
+            EN
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-8 mb-0 text-4xl font-medium tracking-[-0.02em] text-[var(--color-ink)] uppercase select-none" aria-hidden="true">
+        SYNKO
+      </p>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-menu-drawer');
+  const iconOpen = document.getElementById('icon-hamburger');
+  const iconClose = document.getElementById('icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute(
+      'aria-label',
+      open
+        ? toggleBtn.getAttribute('data-close-label') || 'Close menu'
+        : toggleBtn.getAttribute('data-open-label') || 'Open menu'
+    );
+    drawer.hidden = !open;
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+    if (!isExpanded) {
+      const firstLink = drawer?.querySelector('a');
+      (firstLink as HTMLElement | null)?.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

@@ -1,0 +1,64 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'outline-light' | 'outline-dark' | 'solid-dark' | 'solid-light';
+  arrow?: boolean;
+  disabled?: boolean;
+  class?: string;
+  id?: string;
+  ariaLabel?: string;
+  dataAttrs?: Record<string, string>;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'outline-light',
+  arrow = true,
+  disabled = false,
+  class: className = '',
+  id,
+  ariaLabel,
+  dataAttrs = {},
+} = Astro.props;
+
+const variantMap = {
+  'outline-light': 'synko-btn-outline-light',
+  'outline-dark': 'synko-btn-outline-dark',
+  'solid-dark': 'synko-btn-solid-dark',
+  'solid-light': 'synko-btn-solid-light',
+};
+
+const classes = ['synko-btn', variantMap[variant], className].filter(Boolean).join(' ');
+---
+
+{href && !disabled ? (
+  <a
+    id={id}
+    href={href}
+    class={classes}
+    aria-label={ariaLabel}
+    {...dataAttrs}
+  >
+    <span><slot /></span>
+    {arrow && (
+      <span class="synko-btn-arrow" aria-hidden="true">&#8599;</span>
+    )}
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    disabled={disabled}
+    aria-disabled={disabled ? 'true' : undefined}
+    aria-label={ariaLabel}
+    class={classes}
+    {...dataAttrs}
+  >
+    <span><slot /></span>
+    {arrow && (
+      <span class="synko-btn-arrow" aria-hidden="true">&#8599;</span>
+    )}
+  </button>
+)}
