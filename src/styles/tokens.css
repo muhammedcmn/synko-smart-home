@@ -1,0 +1,67 @@
+/* ==========================================================================
+   SYNKO Design System Tokens (Single Source of Truth)
+   Reference: Yana Meshko — SYNKO: Smart Home Website & Dashboard (Behance)
+   https://www.behance.net/gallery/259161539/SYNKO-Smart-Home-Website-Dashboard
+   ========================================================================== */
+
+:root {
+  /* Core Palette (Exact Style Guide HEX + WCAG AA Light-Mode Secondary) */
+  --color-ink: #161616;
+  --color-ink-hover: #2A2B2E;
+  --color-muted-on-dark: #8A8D90;      /* Contrast 5.5:1 on #161616 */
+  --color-muted-on-light: #595C60;     /* Contrast 6.7:1 on #FFFFFF / #F3F4F5 */
+  --color-border: #BFC1C3;
+  --color-border-dark: #333538;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F4F5;
+  --color-surface-muted: #E9EBED;
+  --color-error-light: #9E1C1C;
+  --color-error-dark: #FF9494;
+  --color-success-light: #155724;
+  --color-success-dark: #9AE6B4;
+
+  /* Typography — Montserrat (Self-hosted via @fontsource/montserrat) */
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* 8-Tier SYNKO Typographic Scale (Responsive Fluid Mapping) */
+  --text-h1: clamp(4.15rem, 13.7vw, 16.4375rem);     /* 263px on 1920px */
+  --text-h2: clamp(2rem, 4.86vw, 4.375rem);          /* 70px */
+  --text-h3: clamp(1.625rem, 3.47vw, 3.125rem);      /* 50px */
+  --text-h4: 1.25rem;                                /* 20px */
+  --text-body: 1rem;                                 /* 16px */
+  --text-menu: 1rem;                                 /* 16px */
+  --text-label: 0.75rem;                             /* 12px */
+  --text-card: 1rem;                                 /* 16px */
+
+  --leading-display: 0.88;
+  --leading-h2: 1.05;
+  --leading-h3: 1.04;
+  --leading-h4: 1.2;
+  --leading-body: 1.5;
+  --leading-label: 1.15;
+
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.04em;
+
+  /* Spacing & Layout Grid (12-col Desktop / 6-col Tablet / 1-col Mobile) */
+  --container-max: 1880px;
+  --page-gutter: 20px;
+  --grid-gap: 20px;
+  --section-py-sm: clamp(3rem, 5vw, 5rem);
+  --section-py-lg: clamp(4rem, 7vw, 7.5rem);
+  --header-height: 72px;
+
+  /* Radii (Architectural Swiss Sharpness) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Transitions & Easing */
+  --ease-synko: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-reveal: 560ms;
+
+  /* Focus Ring */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+}
