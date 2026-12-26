@@ -1,0 +1,732 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SynkoMark from '../components/SynkoMark.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import type { Lang } from '../utils/i18n';
+import { getRouteUrl } from '../utils/i18n';
+import type { Dictionary } from '../data/tr';
+import { SHARED_IMAGES, HUB_SUBSYSTEMS, ROOM_PRESETS, SCENE_MODES } from '../data/catalog';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const mosaicTiles = [
+  { src: SHARED_IMAGES.prodSensor, alt: lang === 'tr' ? 'SYNKO hareket sensörü' : 'SYNKO motion sensor' },
+  { src: SHARED_IMAGES.prodThermostat, alt: lang === 'tr' ? 'SYNKO akıllı termostat' : 'SYNKO smart thermostat' },
+  { src: SHARED_IMAGES.prodSmoke, alt: lang === 'tr' ? 'SYNKO duman dedektörü' : 'SYNKO smoke detector' },
+  { src: SHARED_IMAGES.prodCamera, alt: lang === 'tr' ? 'SYNKO güvenlik kamerası' : 'SYNKO security camera' },
+  { src: SHARED_IMAGES.prodLock, alt: lang === 'tr' ? 'SYNKO akıllı kapı kilidi' : 'SYNKO smart door lock' },
+  { src: SHARED_IMAGES.rotaryDimmer, alt: lang === 'tr' ? 'SYNKO kablosuz sahne düğmesi' : 'SYNKO wireless scene button' },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  routeKey="home"
+  t={t}
+  title={t.meta.homeTitle}
+  description={t.meta.homeDesc}
+  schema={faqSchema}
+>
+  <!-- 1. HERO SECTION (Asymmetric 12-col Split matching SYNKO Desktop & Mobile) -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] pt-8 pb-10 md:pt-12 md:pb-14">
+    <div class="synko-container">
+      <div class="synko-grid-12 items-stretch gap-y-8">
+        <!-- Left Copy + Oversized SYNKO Wordmark -->
+        <div class="flex flex-col justify-between gap-10 md:col-span-6 lg:col-span-6">
+          <div class="max-w-lg space-y-5 pt-2 md:pt-10">
+            <h2 class="synko-h2 m-0 text-[var(--color-ink)]">{t.home.heroHeadline}</h2>
+            <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)] sm:text-[15px]">
+              {t.home.heroIntro}
+            </p>
+            <div class="pt-2">
+              <Button href="#live-dashboard" variant="outline-light">
+                {t.home.heroCta}
+              </Button>
+            </div>
+          </div>
+
+          <h1 class="synko-h1-wordmark m-0 pt-4 text-[var(--color-ink)] md:pt-12">
+            SYNKO
+          </h1>
+        </div>
+
+        <!-- Right Hero Hub Showcase Image -->
+        <div class="md:col-span-6 lg:col-span-6">
+          <div class="aspect-square w-full overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.heroHub}
+              alt={
+                lang === 'tr'
+                  ? 'Mat beyaz ve fırçalanmış alüminyum çift kadranlı SYNKO akıllı ev kontrol merkezi'
+                  : 'Matte-white and brushed-aluminum dual-dial SYNKO smart home control hub'
+              }
+              width={1000}
+              height={1000}
+              loading="eager"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ECOSYSTEM OVERVIEW ("Designed to Work as One.") -->
+  <section class="bg-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
+    <div class="synko-container">
+      <div class="synko-grid-12 items-start gap-y-8">
+        <div class="flex items-center gap-2 md:col-span-6 lg:col-span-3">
+          <SynkoMark class="h-4 w-4 text-[var(--color-ink)]" />
+          <span class="synko-label text-[var(--color-ink)]">{t.home.ecosystemKicker}</span>
+        </div>
+
+        <div class="space-y-5 md:col-span-6 lg:col-span-5">
+          <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.ecosystemTitle}</h2>
+          <p class="m-0 max-w-lg text-sm leading-relaxed text-[var(--color-muted-on-light)]">
+            {t.home.ecosystemDesc}
+          </p>
+          <Button href={getRouteUrl('ecosystem', lang)} variant="outline-light">
+            {t.home.ecosystemCta}
+          </Button>
+        </div>
+
+        <div class="hidden items-center justify-end gap-3 lg:col-span-4 lg:flex">
+          <div class="h-24 w-24 overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.prodThermostat}
+              alt={lang === 'tr' ? 'SYNKO termostat önizleme' : 'SYNKO thermostat preview'}
+              width={192}
+              height={192}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="h-24 w-24 overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.prodSensor}
+              alt={lang === 'tr' ? 'SYNKO sensör önizleme' : 'SYNKO sensor preview'}
+              width={192}
+              height={192}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Isometric Hub Diagram with 4 Subsystem Callouts -->
+      <div class="synko-grid-12 mt-14 items-center gap-y-6">
+        <!-- Left Callouts -->
+        <div class="flex flex-col gap-4 md:col-span-2 lg:col-span-3">
+          {HUB_SUBSYSTEMS.slice(0, 2).map((sub, i) => (
+            <button
+              type="button"
+              data-hub-btn={sub.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class:list={[
+                'min-h-[44px] w-full cursor-pointer border p-4 text-left transition-colors',
+                i === 0
+                  ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-surface)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]',
+              ]}
+            >
+              <span class="synko-label block">{sub.label[lang]}</span>
+              <span class="mt-1 block text-xs opacity-80">{sub.short[lang]}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Centered Isometric Hub -->
+        <div class="md:col-span-2 lg:col-span-6">
+          <div class="mx-auto max-w-[460px] overflow-hidden bg-[var(--color-surface)]">
+            <Image
+              src={SHARED_IMAGES.hubIsometric}
+              alt={
+                lang === 'tr'
+                  ? 'SYNKO çift kadranlı kontrol merkezinin izometrik yan görünümü'
+                  : 'Isometric three-quarter view of the dual-dial SYNKO smart home hub'
+              }
+              width={920}
+              height={920}
+              loading="lazy"
+              class="h-auto w-full object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- Right Callouts -->
+        <div class="flex flex-col gap-4 md:col-span-2 lg:col-span-3">
+          {HUB_SUBSYSTEMS.slice(2, 4).map((sub) => (
+            <button
+              type="button"
+              data-hub-btn={sub.id}
+              aria-pressed="false"
+              class="min-h-[44px] w-full cursor-pointer border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-left text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+            >
+              <span class="synko-label block">{sub.label[lang]}</span>
+              <span class="mt-1 block text-xs opacity-80">{sub.short[lang]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Subsystem Detail Readout -->
+      <div
+        id="hub-detail-panel"
+        aria-live="polite"
+        data-subsystems={JSON.stringify(
+          HUB_SUBSYSTEMS.map((s) => ({
+            id: s.id,
+            label: s.label[lang],
+            detail: s.detail[lang],
+            metric: s.metric[lang],
+          }))
+        )}
+        class="mt-8 flex flex-col justify-between gap-4 border-t border-b border-[var(--color-border)] py-5 sm:flex-row sm:items-center"
+      >
+        <div class="space-y-1">
+          <span class="synko-label text-[var(--color-muted-on-light)]">{t.home.ecosystemHint}</span>
+          <p id="hub-detail-title" class="m-0 text-base font-semibold text-[var(--color-ink)]">
+            {HUB_SUBSYSTEMS[0].label[lang]}
+          </p>
+          <p id="hub-detail-text" class="m-0 max-w-2xl text-sm text-[var(--color-muted-on-light)]">
+            {HUB_SUBSYSTEMS[0].detail[lang]}
+          </p>
+        </div>
+        <span
+          id="hub-detail-metric"
+          class="shrink-0 border border-[var(--color-ink)] px-3 py-2 text-xs font-semibold tracking-[0.06em] uppercase tabular-nums text-[var(--color-ink)]"
+        >
+          {HUB_SUBSYSTEMS[0].metric[lang]}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE UNIFIED DASHBOARD ("Your entire home at a glance.") -->
+  <section
+    id="live-dashboard"
+    class="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-[var(--section-py-lg)]"
+    data-reveal
+  >
+    <div class="synko-container">
+      <div class="synko-grid-12 gap-y-10">
+        <!-- Left Description + Mobile-Matching 4 Callouts -->
+        <div class="flex flex-col justify-between gap-10 md:col-span-6 lg:col-span-4">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <SynkoMark class="h-4 w-4 text-[var(--color-ink)]" />
+              <span class="synko-label text-[var(--color-ink)]">{t.home.glanceKicker}</span>
+            </div>
+            <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.glanceTitle}</h2>
+            <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">
+              {t.home.glanceDesc}
+            </p>
+          </div>
+
+          <ul class="m-0 list-none space-y-5 border-t border-[var(--color-border)] p-0 pt-6">
+            {t.home.glanceFeatures.map((feat) => (
+              <li class="space-y-1">
+                <span class="synko-label block text-[var(--color-ink)]">{feat.title}</span>
+                <span class="block text-sm text-[var(--color-muted-on-light)]">{feat.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Right Architectural Living Room + Interactive Control Panel -->
+        <div class="flex flex-col gap-6 md:col-span-6 lg:col-span-8">
+          <div class="aspect-video w-full overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.livingRoom}
+              alt={
+                lang === 'tr'
+                  ? 'Geniş pencereli minimalist monokrom modern salon ve akıllı aydınlatma'
+                  : 'Minimalist monochrome modern living room with floor-to-ceiling windows and smart lighting'
+              }
+              width={1440}
+              height={810}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <!-- Interactive Smart Home Simulator -->
+          <div
+            id="dashboard-sim"
+            data-rooms={JSON.stringify(
+              ROOM_PRESETS.map((r) => ({
+                id: r.id,
+                label: r.label[lang],
+                temp: r.temp,
+                light: r.light,
+                power: r.power,
+                devicesOnline: r.devicesOnline,
+                lockStatus: r.lockStatus[lang],
+              }))
+            )}
+            data-scenes={JSON.stringify(
+              SCENE_MODES.map((s) => ({
+                id: s.id,
+                label: s.label[lang],
+                tempOffset: s.tempOffset,
+                light: s.light,
+                power: s.power,
+                summary: s.summary[lang],
+              }))
+            )}
+            class="border border-[var(--color-ink)] bg-[var(--color-surface-subtle)] p-5 sm:p-6"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-4">
+              <span class="synko-label text-[var(--color-ink)]">{t.home.dashboardLabel}</span>
+              <!-- Room Selector Tabs -->
+              <div class="flex flex-wrap gap-2" role="group" aria-label={lang === 'tr' ? 'Oda seçimi' : 'Room selection'}>
+                {ROOM_PRESETS.map((room, i) => (
+                  <button
+                    type="button"
+                    data-room-btn={room.id}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'min-h-[44px] cursor-pointer border px-3.5 text-xs font-medium tracking-[0.02em] transition-colors',
+                      i === 0
+                        ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-surface)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]',
+                    ]}
+                  >
+                    {room.label[lang]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Live Metrics Grid -->
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <!-- Temperature Stepper -->
+              <div class="space-y-2">
+                <span class="synko-label block text-[var(--color-muted-on-light)]">{t.home.dashboardTemp}</span>
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    id="temp-dec"
+                    aria-label={lang === 'tr' ? 'Sıcaklığı azalt' : 'Decrease temperature'}
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--color-ink)] bg-[var(--color-surface)] text-lg text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-surface)]"
+                  >
+                    −
+                  </button>
+                  <output id="sim-temp" class="min-w-[54px] text-center text-2xl font-medium tabular-nums text-[var(--color-ink)]">
+                    22°C
+                  </output>
+                  <button
+                    type="button"
+                    id="temp-inc"
+                    aria-label={lang === 'tr' ? 'Sıcaklığı artır' : 'Increase temperature'}
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--color-ink)] bg-[var(--color-surface)] text-lg text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-surface)]"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <!-- Lighting Dimmer Range -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="sim-light-range" class="synko-label text-[var(--color-muted-on-light)]">
+                    {t.home.dashboardLight}
+                  </label>
+                  <output id="sim-light-val" class="text-sm font-semibold tabular-nums text-[var(--color-ink)]">
+                    68%
+                  </output>
+                </div>
+                <div class="flex min-h-[44px] items-center">
+                  <input
+                    id="sim-light-range"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="68"
+                    class="synko-range"
+                  />
+                </div>
+              </div>
+
+              <!-- Live Energy Readout -->
+              <div class="space-y-2">
+                <span class="synko-label block text-[var(--color-muted-on-light)]">{t.home.dashboardPower}</span>
+                <p id="sim-power" class="m-0 flex min-h-[44px] items-center text-2xl font-medium tabular-nums text-[var(--color-ink)]">
+                  1.2 kW
+                </p>
+              </div>
+
+              <!-- Security & Online Status -->
+              <div class="space-y-2">
+                <span class="synko-label block text-[var(--color-muted-on-light)]">{t.home.dashboardLock}</span>
+                <p id="sim-lock" class="m-0 flex min-h-[44px] items-center text-base font-semibold text-[var(--color-ink)]">
+                  {ROOM_PRESETS[0].lockStatus[lang]} · {ROOM_PRESETS[0].devicesOnline} {lang === 'tr' ? 'cihaz' : 'online'}
+                </p>
+              </div>
+            </div>
+
+            <!-- Quick Scene Selector -->
+            <div class="mt-6 border-t border-[var(--color-border)] pt-5">
+              <div class="flex flex-wrap gap-2" role="group" aria-label={lang === 'tr' ? 'Senaryo seçimi' : 'Scene mode selection'}>
+                {SCENE_MODES.map((scene) => (
+                  <button
+                    type="button"
+                    data-scene-btn={scene.id}
+                    aria-pressed="false"
+                    class="min-h-[44px] cursor-pointer border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-xs font-semibold tracking-[0.04em] uppercase text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+                  >
+                    {scene.label[lang]}
+                  </button>
+                ))}
+              </div>
+              <p id="sim-scene-summary" aria-live="polite" class="mt-3 mb-0 text-sm text-[var(--color-muted-on-light)]">
+                {SCENE_MODES[0].summary[lang]}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DARK CONTRAST BAND (#161616 — "ONE COMMAND INSTEAD OF MULTIPLE ACTIONS.") -->
+  <section class="bg-[var(--color-ink)] text-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
+    <div class="synko-container">
+      <div class="synko-grid-12 gap-y-8">
+        <div class="md:col-span-3 lg:col-span-4">
+          <div class="flex h-full flex-col justify-end gap-2">
+            {t.home.darkBandTags.map((tag) => (
+              <span class="synko-label text-[var(--color-surface)]">{tag}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="md:col-span-3 lg:col-span-4">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#242528]">
+            <Image
+              src={SHARED_IMAGES.dashboardTablet}
+              alt={
+                lang === 'tr'
+                  ? 'Tablet üzerinde monokrom SYNKO akıllı ev arayüzünü kullanan eller'
+                  : 'Hands operating the monochrome SYNKO smart home dashboard on a slim dark tablet'
+              }
+              width={960}
+              height={720}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="md:col-span-6 lg:col-span-4">
+          <div class="aspect-square w-full overflow-hidden bg-[var(--color-surface)] sm:aspect-[4/3]">
+            <Image
+              src={SHARED_IMAGES.rotaryDimmer}
+              alt={
+                lang === 'tr'
+                  ? 'Elde tutulan mat beyaz gövdeli fırçalanmış alüminyum döner dimmer'
+                  : 'Hand holding a square matte-white rotary dimmer with brushed-aluminum dial'
+              }
+              width={800}
+              height={800}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="pt-4 md:col-span-6 lg:col-span-6 lg:col-start-5">
+          <p class="synko-label m-0 text-[var(--color-muted-on-dark)]">{t.home.darkBandKicker}</p>
+          <h2 class="mt-3 mb-0 text-xl font-medium tracking-[0.01em] uppercase sm:text-2xl">
+            {t.home.darkBandTitle}
+          </h2>
+          <p class="mt-3 mb-0 max-w-xl text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
+            {t.home.darkBandDesc}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EDITORIAL MOSAIC + BUILD YOUR HOME + SIMPLE LIVING -->
+  <section class="bg-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
+    <div class="synko-container space-y-20 md:space-y-28">
+      <!-- Header + 6-tile monochrome product grid -->
+      <div class="space-y-10">
+        <div class="synko-grid-12 items-end gap-y-4">
+          <div class="md:col-span-4 lg:col-span-6">
+            <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.mosaicTitle}</h2>
+          </div>
+          <div class="md:col-span-2 lg:col-span-6 lg:text-right">
+            <p class="m-0 text-sm text-[var(--color-muted-on-light)]">{t.home.mosaicSubtitle}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+          {mosaicTiles.map((tile) => (
+            <div class="aspect-square overflow-hidden bg-[var(--color-surface-subtle)]">
+              <Image
+                src={tile.src}
+                alt={tile.alt}
+                width={720}
+                height={720}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Build Your Smart Home. Your Way. -->
+      <div class="synko-grid-12 items-start gap-y-8 border-t border-[var(--color-border)] pt-14">
+        <div class="grid grid-cols-3 gap-3 md:col-span-3 lg:col-span-6">
+          <div class="aspect-square overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.prodSensor}
+              alt={lang === 'tr' ? 'Hareket sensörü modülü' : 'Motion sensor module'}
+              width={400}
+              height={400}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="aspect-square overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.prodThermostat}
+              alt={lang === 'tr' ? 'Akıllı termostat modülü' : 'Smart thermostat module'}
+              width={400}
+              height={400}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="aspect-square overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.prodLock}
+              alt={lang === 'tr' ? 'Akıllı kapı kilidi modülü' : 'Smart door lock module'}
+              width={400}
+              height={400}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-5 md:col-span-3 lg:col-span-5 lg:col-start-8">
+          <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.buildTitle}</h2>
+          <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{t.home.buildDesc}</p>
+          <Button href={getRouteUrl('shop', lang)} variant="outline-light">
+            {t.home.buildCta}
+          </Button>
+        </div>
+      </div>
+
+      <!-- Smart Living. Made Simple. -->
+      <div class="synko-grid-12 items-end gap-y-8 border-t border-[var(--color-border)] pt-14">
+        <div class="space-y-5 md:col-span-3 lg:col-span-5">
+          <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.simpleTitle}</h2>
+          <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{t.home.simpleDesc}</p>
+          <Button href={getRouteUrl('scenarioSecurity', lang)} variant="outline-light">
+            {t.home.simpleCta}
+          </Button>
+        </div>
+
+        <div class="md:col-span-3 lg:col-span-6 lg:col-start-7">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={SHARED_IMAGES.bedroomMinimal}
+              alt={
+                lang === 'tr'
+                  ? 'Gömme tavan aydınlatmalı minimalist monokrom akıllı yatak odası'
+                  : 'Minimalist monochrome smart bedroom with recessed architectural lighting'
+              }
+              width={1000}
+              height={750}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ACCORDION (#161616) -->
+  <FaqAccordion lang={lang} t={t} />
+</BaseLayout>
+
+<script>
+  // Interactive Hub Subsystem Selector
+  const detailPanel = document.getElementById('hub-detail-panel');
+  const hubButtons = document.querySelectorAll<HTMLButtonElement>('[data-hub-btn]');
+  if (detailPanel && hubButtons.length > 0) {
+    const subs = JSON.parse(detailPanel.dataset.subsystems || '[]') as {
+      id: string;
+      label: string;
+      detail: string;
+      metric: string;
+    }[];
+    const titleEl = document.getElementById('hub-detail-title');
+    const textEl = document.getElementById('hub-detail-text');
+    const metricEl = document.getElementById('hub-detail-metric');
+
+    hubButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.hubBtn;
+        const found = subs.find((s) => s.id === targetId);
+        if (!found) return;
+        hubButtons.forEach((b) => {
+          const active = b.dataset.hubBtn === targetId;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('border-[var(--color-ink)]', active);
+          b.classList.toggle('bg-[var(--color-ink)]', active);
+          b.classList.toggle('text-[var(--color-surface)]', active);
+          b.classList.toggle('border-[var(--color-border)]', !active);
+          b.classList.toggle('bg-[var(--color-surface)]', !active);
+          b.classList.toggle('text-[var(--color-ink)]', !active);
+        });
+        if (titleEl) titleEl.textContent = found.label;
+        if (textEl) textEl.textContent = found.detail;
+        if (metricEl) metricEl.textContent = found.metric;
+      });
+    });
+  }
+
+  // Interactive Room & Scene Dashboard Preview
+  const sim = document.getElementById('dashboard-sim');
+  if (sim) {
+    const rooms = JSON.parse(sim.dataset.rooms || '[]') as {
+      id: string;
+      label: string;
+      temp: number;
+      light: number;
+      power: number;
+      devicesOnline: number;
+      lockStatus: string;
+    }[];
+    const scenes = JSON.parse(sim.dataset.scenes || '[]') as {
+      id: string;
+      label: string;
+      tempOffset: number;
+      light: number;
+      power: number;
+      summary: string;
+    }[];
+
+    let activeRoom = rooms[0];
+    let currentTemp = activeRoom.temp;
+    let currentLight = activeRoom.light;
+    let currentPower = activeRoom.power;
+
+    const tempOut = document.getElementById('sim-temp');
+    const lightRange = document.getElementById('sim-light-range') as HTMLInputElement | null;
+    const lightOut = document.getElementById('sim-light-val');
+    const powerOut = document.getElementById('sim-power');
+    const lockOut = document.getElementById('sim-lock');
+    const sceneSummary = document.getElementById('sim-scene-summary');
+    const isTr = document.documentElement.lang === 'tr';
+
+    function render() {
+      if (tempOut) tempOut.textContent = `${currentTemp}°C`;
+      if (lightRange) lightRange.value = String(currentLight);
+      if (lightOut) lightOut.textContent = `${currentLight}%`;
+      if (powerOut) powerOut.textContent = `${currentPower.toFixed(1)} kW`;
+      if (lockOut) {
+        lockOut.textContent = `${activeRoom.lockStatus} · ${activeRoom.devicesOnline} ${isTr ? 'cihaz' : 'online'}`;
+      }
+    }
+
+    const roomBtns = sim.querySelectorAll<HTMLButtonElement>('[data-room-btn]');
+    const sceneBtns = sim.querySelectorAll<HTMLButtonElement>('[data-scene-btn]');
+
+    roomBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = rooms.find((r) => r.id === btn.dataset.roomBtn);
+        if (!found) return;
+        activeRoom = found;
+        currentTemp = found.temp;
+        currentLight = found.light;
+        currentPower = found.power;
+        roomBtns.forEach((b) => {
+          const isActive = b.dataset.roomBtn === found.id;
+          b.setAttribute('aria-pressed', String(isActive));
+          b.classList.toggle('border-[var(--color-ink)]', isActive);
+          b.classList.toggle('bg-[var(--color-ink)]', isActive);
+          b.classList.toggle('text-[var(--color-surface)]', isActive);
+          b.classList.toggle('border-[var(--color-border)]', !isActive);
+          b.classList.toggle('bg-[var(--color-surface)]', !isActive);
+          b.classList.toggle('text-[var(--color-ink)]', !isActive);
+        });
+        sceneBtns.forEach((sb) => {
+          sb.setAttribute('aria-pressed', 'false');
+          sb.classList.remove('border-[var(--color-ink)]', 'bg-[var(--color-ink)]', 'text-[var(--color-surface)]');
+          sb.classList.add('border-[var(--color-border)]', 'bg-[var(--color-surface)]', 'text-[var(--color-ink)]');
+        });
+        render();
+      });
+    });
+
+    sceneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = scenes.find((s) => s.id === btn.dataset.sceneBtn);
+        if (!found) return;
+        currentTemp = Math.max(18, Math.min(26, activeRoom.temp + found.tempOffset));
+        currentLight = found.light;
+        currentPower = found.power;
+        sceneBtns.forEach((sb) => {
+          const isActive = sb.dataset.sceneBtn === found.id;
+          sb.setAttribute('aria-pressed', String(isActive));
+          sb.classList.toggle('border-[var(--color-ink)]', isActive);
+          sb.classList.toggle('bg-[var(--color-ink)]', isActive);
+          sb.classList.toggle('text-[var(--color-surface)]', isActive);
+          sb.classList.toggle('border-[var(--color-border)]', !isActive);
+          sb.classList.toggle('bg-[var(--color-surface)]', !isActive);
+          sb.classList.toggle('text-[var(--color-ink)]', !isActive);
+        });
+        if (sceneSummary) sceneSummary.textContent = found.summary;
+        render();
+      });
+    });
+
+    document.getElementById('temp-dec')?.addEventListener('click', () => {
+      currentTemp = Math.max(18, currentTemp - 1);
+      currentPower = Math.max(0.2, currentPower - 0.1);
+      render();
+    });
+
+    document.getElementById('temp-inc')?.addEventListener('click', () => {
+      currentTemp = Math.min(26, currentTemp + 1);
+      currentPower = Math.min(3.8, currentPower + 0.1);
+      render();
+    });
+
+    lightRange?.addEventListener('input', () => {
+      currentLight = Number(lightRange.value);
+      currentPower = Math.max(0.2, activeRoom.power * 0.6 + (currentLight / 100) * 0.6);
+      render();
+    });
+  }
+</script>
