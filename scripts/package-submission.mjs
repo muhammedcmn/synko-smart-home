@@ -1,18 +1,19 @@
 /**
- * Creates a clean Teams-ready submission archive:
- * - Excludes node_modules, dist, .astro, .git, raw-assets, deliverables, lighthouse-reports, docs/screenshots
+ * Creates a clean Teams-ready submission archive with student ID 20251129026:
+ * - Excludes node_modules, dist, .astro, .git, raw-assets, deliverables, lighthouse-reports, docs/screenshots*
  * - Verifies strictly ASCII file/folder names (zero Turkish characters)
- * - Outputs deliverables/OgrenciNo-WEB-FINAL.zip AND copies to deliverables/OgrenciNo-WEB-FINAL.pdf
+ * - Outputs deliverables/20251129026-WEB-FINAL.zip AND copies to deliverables/20251129026-WEB-FINAL.pdf
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execSync } from 'node:child_process';
 
+const STUDENT_ID = '20251129026';
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'deliverables');
-const ZIP_PATH = path.join(OUT_DIR, 'OgrenciNo-WEB-FINAL.zip');
-const PDF_PATH = path.join(OUT_DIR, 'OgrenciNo-WEB-FINAL.pdf');
+const ZIP_PATH = path.join(OUT_DIR, `${STUDENT_ID}-WEB-FINAL.zip`);
+const PDF_PATH = path.join(OUT_DIR, `${STUDENT_ID}-WEB-FINAL.pdf`);
 
 const EXCLUDE_TOP = new Set([
   'node_modules',
@@ -36,7 +37,7 @@ function copyClean(src, dst, relBase = '') {
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
     if (!relBase && EXCLUDE_TOP.has(entry.name)) continue;
-    if (rel === 'docs/screenshots') continue;
+    if (rel === 'docs/screenshots' || rel.startsWith('docs/screenshots')) continue;
     if (entry.name === 'Thumbs.db' || entry.name === '.DS_Store' || entry.name.endsWith('.log')) continue;
 
     if (nonAsciiRe.test(entry.name)) badNames.push(rel);
@@ -59,11 +60,12 @@ try {
     throw new Error(`Non-ASCII / Turkish characters found in paths: ${badNames.join(', ')}`);
   }
 
-  if (fs.existsSync(ZIP_PATH)) fs.unlinkSync(ZIP_PATH);
-  if (fs.existsSync(PDF_PATH)) fs.unlinkSync(PDF_PATH);
+  for (const p of [ZIP_PATH, PDF_PATH]) {
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+  }
 
   execSync(
-    `powershell.exe -NoProfile -Command "Compress-Archive -Path '${projectStage}' -DestinationPath '${ZIP_PATH}' -CompressionLevel Optimal -Force"`,
+    `powershell.exe -NoProfile -Command "$ProgressPreference='SilentlyContinue'; Compress-Archive -Path '${projectStage}' -DestinationPath '${ZIP_PATH}' -CompressionLevel Optimal -Force"`,
     { stdio: 'inherit' }
   );
 
