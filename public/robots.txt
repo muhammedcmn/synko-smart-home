@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI search & generative engine index
+# See: https://muhammedcmn.github.io/synko-smart-home/llms.txt
+
+Sitemap: https://muhammedcmn.github.io/synko-smart-home/sitemap-index.xml
