@@ -1,13 +1,14 @@
 /**
- * Creates a clean Teams-ready submission archive with student ID 20251129026:
- * - Excludes node_modules, dist, .astro, .git, raw-assets, deliverables, lighthouse-reports, docs/screenshots*
- * - Verifies strictly ASCII file/folder names (zero Turkish characters)
+ * Creates a clean, cross-platform (macOS / Linux / Windows) Teams-ready submission archive:
+ * - Uses bsdtar (`tar.exe -a -c -f`) so ZIP entries use POSIX forward slashes (`/`)
+ * - Excludes node_modules, dist, .astro, .git, raw-assets, deliverables, lighthouse-reports, docs, and internal helper scripts
+ * - Verifies strictly ASCII file/folder names (zero Turkish characters) and zero backslashes inside the ZIP
  * - Outputs deliverables/20251129026-WEB-FINAL.zip AND copies to deliverables/20251129026-WEB-FINAL.pdf
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 
 const STUDENT_ID = '20251129026';
 const ROOT = process.cwd();
@@ -73,14 +74,14 @@ try {
     if (fs.existsSync(p)) fs.unlinkSync(p);
   }
 
-  execSync(
-    `powershell.exe -NoProfile -Command "$ProgressPreference='SilentlyContinue'; Compress-Archive -Path '${projectStage}' -DestinationPath '${ZIP_PATH}' -CompressionLevel Optimal -Force"`,
-    { stdio: 'inherit' }
-  );
+  // Create standards-compliant POSIX forward-slash ZIP (macOS / Linux / Windows safe)
+  execFileSync('tar.exe', ['-a', '-c', '-f', ZIP_PATH, '-C', stageRoot, 'synko-smart-home'], {
+    stdio: 'inherit',
+  });
 
   fs.copyFileSync(ZIP_PATH, PDF_PATH);
   const sizeMb = fs.statSync(PDF_PATH).size / (1024 * 1024);
-  console.log(`OK -> ${ZIP_PATH} (${sizeMb.toFixed(2)} MB)`);
+  console.log(`OK -> ${ZIP_PATH} (${sizeMb.toFixed(2)} MB, POSIX forward-slash ZIP)`);
   console.log(`OK -> ${PDF_PATH} (${sizeMb.toFixed(2)} MB — Teams .zip renamed to .pdf)`);
   console.log('ASCII path check: PASSED (0 Turkish/non-ASCII characters)');
 } finally {

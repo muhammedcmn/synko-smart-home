@@ -213,6 +213,12 @@ const ROUTES = [
     { width: 1440, height: 900, file: 'contact-desktop-top.png' },
     { width: 390, height: 844, mobile: true, file: 'contact-mobile-top.png' },
   ]},
+  { key: 'privacy-tr', path: `${BASE}/gizlilik/`, shots: [
+    { width: 1440, height: 900, file: 'privacy-desktop-top.png' },
+  ]},
+  { key: 'terms-tr', path: `${BASE}/kullanim-kosullari/`, shots: [
+    { width: 1440, height: 900, file: 'terms-desktop-top.png' },
+  ]},
   { key: '404', path: `${BASE}/olmayan-sayfa/`, shots: [
     { width: 1440, height: 900, file: '404-desktop.png' },
     { width: 390, height: 844, mobile: true, file: '404-mobile.png' },

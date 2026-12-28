@@ -136,6 +136,7 @@
 /* Signature SYNKO Button Micro-Interaction */
 .synko-btn {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
@@ -155,6 +156,10 @@
     color var(--duration-fast) var(--ease-synko),
     border-color var(--duration-fast) var(--ease-synko),
     opacity var(--duration-fast) var(--ease-synko);
+}
+
+.synko-btn.w-full {
+  align-self: stretch;
 }
 
 .synko-btn .synko-btn-arrow {
