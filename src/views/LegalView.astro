@@ -27,7 +27,7 @@ const sections = isPrivacy ? t.legal.privacySections : t.legal.termsSections;
       <nav aria-label={t.nav.breadcrumbLabel} class="mb-6">
         <ol class="m-0 flex list-none items-center gap-2 p-0 text-xs text-[var(--color-muted-on-light)]">
           <li>
-            <a href={getRouteUrl('home', lang)} class="text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">
+            <a href={getRouteUrl('home', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">
               {t.nav.home}
             </a>
           </li>
@@ -48,7 +48,7 @@ const sections = isPrivacy ? t.legal.privacySections : t.legal.termsSections;
           </div>
         </div>
 
-        <div class="flex flex-col gap-8 md:col-span-6 lg:col-span-6 lg:col-start-7">
+        <div class="flex flex-col gap-8 md:col-span-6 lg:col-span-6 lg:col-start-7" data-reveal>
           {sections.map((sec) => (
             <article class="flex flex-col gap-2 border-b border-[var(--color-border)] pb-6">
               <h2 class="synko-h4 m-0 text-[var(--color-ink)]">{sec.title}</h2>

@@ -59,7 +59,7 @@ const listSchema = {
       <!-- Breadcrumb & Title -->
       <nav aria-label={t.nav.breadcrumbLabel} class="mb-6">
         <ol class="m-0 flex list-none items-center gap-2 p-0 text-xs text-[var(--color-muted-on-light)]">
-          <li><a href={getRouteUrl('home', lang)} class="text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">{t.shop.breadcrumb[0]}</a></li>
+          <li><a href={getRouteUrl('home', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">{t.shop.breadcrumb[0]}</a></li>
           <li aria-hidden="true">&gt;</li>
           <li aria-current="page" class="font-semibold text-[var(--color-ink)]">{t.shop.breadcrumb[1]}</li>
         </ol>
@@ -117,7 +117,7 @@ const listSchema = {
               <button
                 type="button"
                 id="setup-clear-btn"
-                class="min-h-[36px] cursor-pointer border-0 bg-transparent p-0 text-xs font-medium text-[var(--color-muted-on-light)] underline hover:text-[var(--color-ink)]"
+                class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-xs font-medium text-[var(--color-muted-on-light)] underline hover:text-[var(--color-ink)]"
               >
                 {t.shop.setupClear}
               </button>
@@ -157,7 +157,7 @@ const listSchema = {
             </div>
           </div>
 
-          <div id="shop-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3" data-found-label={t.shop.foundLabel}>
+          <div id="shop-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3" data-found-label={t.shop.foundLabel} data-reveal>
             {PRODUCTS.map((product) => (
               <ProductCard
                 product={product}
@@ -270,7 +270,7 @@ const listSchema = {
           <span>${item.name}</span>
           <span class="flex items-center gap-2">
             <strong class="tabular-nums">€ ${item.price}</strong>
-            <button type="button" data-remove-id="${id}" aria-label="${estimator.dataset.removeLabel || 'Remove'} ${item.name}" class="cursor-pointer border-0 bg-transparent p-1 text-[var(--color-muted-on-light)] hover:text-[var(--color-ink)]">×</button>
+            <button type="button" data-remove-id="${id}" aria-label="${estimator.dataset.removeLabel || 'Remove'} ${item.name}" class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border-0 bg-transparent p-1 text-base text-[var(--color-muted-on-light)] hover:text-[var(--color-ink)]">×</button>
           </span>
         </div>`
       );

@@ -33,7 +33,7 @@ const contactSchema = {
     <div class="synko-container">
       <nav aria-label={t.nav.breadcrumbLabel} class="mb-6">
         <ol class="m-0 flex list-none items-center gap-2 p-0 text-xs text-[var(--color-muted-on-light)]">
-          <li><a href={getRouteUrl('home', lang)} class="text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">{t.contact.breadcrumb[0]}</a></li>
+          <li><a href={getRouteUrl('home', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">{t.contact.breadcrumb[0]}</a></li>
           <li aria-hidden="true">&gt;</li>
           <li aria-current="page" class="font-semibold text-[var(--color-ink)]">{t.contact.breadcrumb[1]}</li>
         </ol>
@@ -53,7 +53,7 @@ const contactSchema = {
             <div class="py-4">
               <dt class="synko-label text-[var(--color-muted-on-light)]">{t.contact.emailLabel}</dt>
               <dd class="m-0 mt-1">
-                <a href={`mailto:${t.contact.email}`} class="font-medium text-[var(--color-ink)] no-underline hover:underline">
+                <a href={`mailto:${t.contact.email}`} class="inline-flex min-h-[44px] items-center font-medium text-[var(--color-ink)] no-underline hover:underline">
                   {t.contact.email}
                 </a>
               </dd>
@@ -81,7 +81,7 @@ const contactSchema = {
         </div>
 
         <!-- Right Validated Form Column -->
-        <div class="md:col-span-6 lg:col-span-6 lg:col-start-7">
+        <div class="md:col-span-6 lg:col-span-6 lg:col-start-7" data-reveal>
           <div class="border border-[var(--color-ink)] bg-[var(--color-surface)] p-6 sm:p-10">
             <ContactForm t={t} variant="light" compact={false} formId={`contact-page-form-${lang}`} />
           </div>
