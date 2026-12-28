@@ -359,7 +359,7 @@ async function build() {
                 para('ÖĞRENCİ BİLGİLERİ', { bold: true, size: 17, color: SUB, after: 70 }),
                 para('Ad Soyad:  Muhammed Enes ÇİMEN', { bold: true, size: 23, color: INK, after: 60 }),
                 para('Öğrenci No:  20251129026', { bold: true, size: 23, color: INK, after: 60 }),
-                para('Cep Telefonu:  [CEP TELEFONU NUMARANIZI YAZINIZ]', { bold: true, size: 20, color: PLACEHOLDER_RED, after: 60 }),
+                para('Cep Telefonu:  0554 180 82 40', { bold: true, size: 20, color: INK, after: 60 }),
                 para('Konu:  Akıllı Ev (Öğrenci No Son Hane: 6 — Çift)', { size: 19, color: '26292E', after: 50 }),
                 para('Teslim Tarihi:  29.12.2026', { size: 19, color: '26292E', after: 0 }),
               ],
@@ -388,10 +388,10 @@ async function build() {
       rows: [
         new TableRow({
           children: [
-            ['Mobil Lighthouse', '93+ / 100 / 100 / 100'],
-            ['Masaüstü Lighthouse', '100 / 100 / 100 / 100'],
+            ['Mobil Lighthouse', '100 / 100 / 100 / 100'],
+            ['Masaüstü Lighthouse', '99 / 100 / 100 / 100'],
             ['Responsive Test', '27 / 27 PASS (0 Taşma)'],
-            ['GitHub Commit', '25 Commit (Aralık 2026)'],
+            ['GitHub Commit', '27 Commit (Aralık 2026)'],
           ].map(([k, v]) =>
             new TableCell({
               width: { size: 25, type: WidthType.PERCENTAGE },
@@ -548,8 +548,8 @@ async function build() {
           ),
         }),
         ...[
-          ['Mobil (Hedef ≥ 80 / 90 / 90)', '93 / 100', '100 / 100', '100 / 100', '100 / 100'],
-          ['Masaüstü', '100 / 100', '100 / 100', '100 / 100', '100 / 100'],
+          ['Mobil (Hedef ≥ 80 / 90 / 90)', '100 / 100', '100 / 100', '100 / 100', '100 / 100'],
+          ['Masaüstü', '99 / 100', '100 / 100', '100 / 100', '100 / 100'],
         ].map((r) =>
           new TableRow({
             children: r.map((val, i) =>
@@ -565,9 +565,9 @@ async function build() {
       ],
     }),
     spacer(120),
-    await singleFigure('Lighthouse — Mobil Raporu (Performans: 93 · Erişilebilirlik: 100 · Best Practices: 100 · SEO: 100)', LIVE('lighthouse-mobile.png'), 525, 315),
+    await singleFigure('Lighthouse — Mobil Raporu (Performans: 100 · Erişilebilirlik: 100 · Best Practices: 100 · SEO: 100)', LIVE('lighthouse-mobile.png'), 525, 315),
     spacer(120),
-    await singleFigure('Lighthouse — Masaüstü Raporu (Performans: 100 · Erişilebilirlik: 100 · Best Practices: 100 · SEO: 100)', LIVE('lighthouse-desktop.png'), 525, 315),
+    await singleFigure('Lighthouse — Masaüstü Raporu (Performans: 99 · Erişilebilirlik: 100 · Best Practices: 100 · SEO: 100)', LIVE('lighthouse-desktop.png'), 525, 315),
     new Paragraph({ children: [new PageBreak()] }),
   );
 
@@ -577,7 +577,7 @@ async function build() {
     heading2('4.1 Yapay Zekâ Araçları ve Skills'),
     bullet('Antigravity Agentic AI IDE', 'Astro 5 / Tailwind CSS v4 mimarisi, bileşen tabanlı kodlama, çift dilli (TR/EN) yönlendirme, GitHub Actions CI/CD yayını ve otomatik test betiklerinin hazırlanmasında kullanıldı.'),
     bullet('Impeccable Tasarım İlkeleri (.impeccable.md)', 'Jenerik yapay zekâ şablonlarından (AI slop, aşırı gradyan, kart içi kart yığını) kaçınmak ve SYNKO endüstriyel tasarım disiplinine sadık kalmak amacıyla proje tasarım bağlam dosyası olarak uygulandı.'),
-    bullet('Nano Banana (image-generator)', 'Dieter Rams / Braun monokrom estetiğine uygun, telifsiz ve birbiriyle uyumlu 12 akıllı ev donanım ve mimari iç mekân görseli üretildi; sharp ile WebP formatına (3.4–58.9 KB) dönüştürüldü.'),
+    bullet('Nano Banana (image-generator)', 'Dieter Rams / Braun monokrom estetiğine uygun, telifsiz ve birbiriyle uyumlu 13 akıllı ev donanım, mimari iç mekân ve editoryal portre görseli üretildi; sharp ile WebP formatına (3.4–58.9 KB) dönüştürüldü.'),
     bullet('Doğrulama ve Video Araçları', 'Google Lighthouse CLI, Chrome DevTools Protocol betikleri (390 px / 768 px / 1440 px taşma ve görsel kontrolü), Playwright Core ve FFmpeg (1080p HD tanıtım videosu kaydı).'),
 
     heading2('4.2 Görsel, Font ve Tasarım Kaynakları'),
@@ -588,7 +588,7 @@ async function build() {
     bullet('SEO ve GEO Dosyaları', 'robots.txt, sitemap-index.xml, sitemap.xml (14 TR/EN URL), Open Graph görseli (og-image.png), JSON-LD şemaları ve llms.txt.'),
 
     heading2('4.3 Sürüm Kontrolü, Canlı Yayın ve Paketleme'),
-    para('Proje GitHub üzerinde herkese açık olarak barındırılmakta olup 25 anlamlı commit içermektedir. Her gönderimde GitHub Actions (.github/workflows/deploy.yml) üzerinden otomatik derlenip GitHub Pages üzerinde yayınlanmaktadır. Microsoft Teams teslimi için proje klasörü node_modules, dist, .astro ve yardımcı betikler hariç tutularak macOS/Windows uyumlu POSIX eğik çizgili (/) ZIP olarak sıkıştırılmış ve uzantısı yönerge gereği .pdf yapılmıştır (0 Türkçe karakter).'),
+    para('Proje GitHub üzerinde herkese açık olarak barındırılmakta olup 27 anlamlı commit içermektedir. Her gönderimde GitHub Actions (.github/workflows/deploy.yml) üzerinden otomatik derlenip GitHub Pages üzerinde yayınlanmaktadır. Microsoft Teams teslimi için proje klasörü node_modules, dist, .astro ve yardımcı betikler hariç tutularak macOS/Windows uyumlu POSIX eğik çizgili (/) ZIP olarak sıkıştırılmış ve uzantısı yönerge gereği .pdf yapılmıştır (0 Türkçe karakter).'),
     spacer(100),
     para('Hazırlayan: Muhammed Enes ÇİMEN — 20251129026  |  Aralık 2026', { bold: true, size: 19, color: SUB, align: AlignmentType.RIGHT }),
   );

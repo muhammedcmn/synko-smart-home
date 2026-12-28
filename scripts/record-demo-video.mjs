@@ -73,31 +73,23 @@ function buildIntroHtml() {
   </body></html>`;
 }
 
-function buildCompareSlideHtml(title, refA, labelA, liveA, refB, labelB, liveB) {
+function buildBigCompareHtml(title, refFile, liveFile, note = '') {
   return `<!doctype html><html lang="tr"><head><meta charset="UTF-8" /><style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{width:1920px;height:1080px;overflow:hidden;background:#F3F4F5;color:#161616;font-family:'Segoe UI',Arial,sans-serif;padding:42px 58px;display:flex;flex-direction:column;gap:20px}
+  body{width:1920px;height:1080px;overflow:hidden;background:#F3F4F5;color:#161616;font-family:'Segoe UI',Arial,sans-serif;padding:40px 52px;display:flex;flex-direction:column;gap:18px}
   .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #161616;padding-bottom:12px}
-  .top h2{font-size:28px;font-weight:600;letter-spacing:-.02em}
-  .top span{font-size:15px;color:#595C60}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0}
-  .row{display:flex;flex-direction:column;gap:16px;min-height:0}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
-  .card{background:#FFF;border:1px solid #BFC1C3;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:0}
-  .card .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#161616;background:#F3F4F5;padding:5px 8px}
-  .card img{width:100%;flex:1;min-height:0;object-fit:contain;background:#FFF}
-  .sec-title{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#595C60}
+  .top h2{font-size:32px;font-weight:600;letter-spacing:-.02em}
+  .top span{font-size:16px;color:#595C60}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
+  .card{background:#FFFFFF;border:1px solid #BFC1C3;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+  .lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;background:#161616;color:#FFFFFF}
+  .lbl.alt{background:#F3F4F5;color:#161616;border:1px solid #BFC1C3}
+  .card img{width:100%;flex:1;min-height:0;object-fit:contain;background:#FFFFFF}
   </style></head><body>
-  <div class="top"><h2>${title}</h2><span>Referans: Yana Meshko (Behance) &nbsp;&middot;&nbsp; Sol: Tasar&#305;m &nbsp;|&nbsp; Sa&#287;: Canl&#305; Site (1440 px)</span></div>
-  <div class="grid">
-    <div class="row"><div class="sec-title">${labelA}</div><div class="pair">
-      <div class="card"><span class="lbl">Referans Tasar&#305;m</span><img src="/__ref__/${refA}" /></div>
-      <div class="card"><span class="lbl">Canl&#305; Site</span><img src="/__live__/${liveA}" /></div>
-    </div></div>
-    <div class="row"><div class="sec-title">${labelB}</div><div class="pair">
-      <div class="card"><span class="lbl">Referans Tasar&#305;m</span><img src="/__ref__/${refB}" /></div>
-      <div class="card"><span class="lbl">Canl&#305; Site</span><img src="/__live__/${liveB}" /></div>
-    </div></div>
+  <div class="top"><h2>${title}</h2><span>${note || 'Referans: Yana Meshko (Behance) &nbsp;&middot;&nbsp; Sol: Tasar&#305;m &nbsp;|&nbsp; Sa&#287;: Canl&#305; Site (1440 px)'}</span></div>
+  <div class="pair">
+    <div class="card"><span class="lbl alt">Referans Tasar&#305;m</span><img src="/__ref__/${refFile}" /></div>
+    <div class="card"><span class="lbl">Canl&#305; Site &middot; 1440 px</span><img src="/__live__/${liveFile}" /></div>
   </div>
   </body></html>`;
 }
@@ -220,12 +212,12 @@ function buildClosingHtml() {
   <div style="font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#8A8D90;">SYNKO &nbsp;&middot;&nbsp; Final De&#287;erlendirme &Ouml;zeti</div>
   <div><h2>Te&#351;ekk&uuml;rler.</h2><p>Canl&#305; Site: https://muhammedcmn.github.io/synko-smart-home/</p><p style="margin-top:6px">GitHub Repo: https://github.com/muhammedcmn/synko-smart-home</p>
   <div class="scores">
-    <div class="sc"><div class="v">100</div><div class="k">Masa&uuml;st&uuml; Perf.</div></div>
-    <div class="sc"><div class="v">93+</div><div class="k">Mobil Perf.</div></div>
+    <div class="sc"><div class="v">100</div><div class="k">Mobil Perf.</div></div>
+    <div class="sc"><div class="v">99</div><div class="k">Masa&uuml;st&uuml; Perf.</div></div>
     <div class="sc"><div class="v">100</div><div class="k">Eri&#351;ilebilirlik</div></div>
     <div class="sc"><div class="v">100</div><div class="k">SEO &amp; GEO</div></div>
   </div></div>
-  <div class="foot"><span>Muhammed Enes &Ccedil;&#304;MEN &nbsp;&middot;&nbsp; 20251129026</span><span>Referans: Yana Meshko (Behance) &nbsp;&middot;&nbsp; 21+ Commit</span></div>
+  <div class="foot"><span>Muhammed Enes &Ccedil;&#304;MEN &nbsp;&middot;&nbsp; 20251129026</span><span>Referans: Yana Meshko (Behance) &nbsp;&middot;&nbsp; 27 Commit</span></div>
   </body></html>`;
 }
 
@@ -235,12 +227,15 @@ function startServer() {
       const reqUrl = (req.url || '/').split('?')[0];
       const sendHtml = (html) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(html); };
       if (reqUrl === '/__demo__/intro') return sendHtml(buildIntroHtml());
-      if (reqUrl === '/__demo__/compare1') return sendHtml(buildCompareSlideHtml('Referans vs Canl\u0131 Site (1/2) \u2014 Ana Sayfa & Ekosistem', 'ref-home-hero.png', '01 / Ana Sayfa Hero', 'home-tr-desktop-top.png', 'ref-home-ecosystem.png', '02 / Ba\u011flant\u0131 \u00c7izgili Hub Diyagram\u0131', 'home-sec-ecosystem.png'));
-      if (reqUrl === '/__demo__/compare2') return sendHtml(buildCompareSlideHtml('Referans vs Canl\u0131 Site (2/2) \u2014 Ma\u011faza & Ev G\u00fcvenli\u011fi Detay', 'ref-shop.png', '03 / Ma\u011faza Katalog', 'shop-desktop-top.png', 'ref-security-detail-zoom.png', '04 / Ev G\u00fcvenli\u011fi Detay', 'scenario-desktop-top.png'));
+      if (reqUrl === '/__demo__/cmp-home') return sendHtml(buildBigCompareHtml('01 / Ana Sayfa Hero — Referans vs Canl\u0131 Site', 'ref-home-hero.png', 'home-tr-desktop-top.png'));
+      if (reqUrl === '/__demo__/cmp-eco') return sendHtml(buildBigCompareHtml('02 / Ekosistem Sayfas\u0131 — Referans vs Canl\u0131 Site', 'ref-ecosystem.png', 'ecosystem-desktop-top.png'));
+      if (reqUrl === '/__demo__/cmp-shop') return sendHtml(buildBigCompareHtml('03 / Ma\u011faza Katalo\u011fu — Referans vs Canl\u0131 Site', 'ref-shop.png', 'shop-desktop-top.png'));
+      if (reqUrl === '/__demo__/cmp-detail') return sendHtml(buildBigCompareHtml('04 / Ev G\u00fcvenli\u011fi Detay — Referans vs Canl\u0131 Site', 'ref-security-detail-zoom.png', 'scenario-desktop-top.png'));
       if (reqUrl === '/__demo__/code') return sendHtml(buildCodeSlideHtml());
       if (reqUrl === '/__demo__/mobile-home') return sendHtml(buildDeviceFrameHtml(390, 844, 'MOB\u0130L \u00b7 ANA SAYFA & MEN\u00dc', `${BASE}/`));
       if (reqUrl === '/__demo__/mobile-eco') return sendHtml(buildDeviceFrameHtml(390, 844, 'MOB\u0130L \u00b7 EKOS\u0130STEM', `${BASE}/ekosistem/`));
       if (reqUrl === '/__demo__/mobile-shop') return sendHtml(buildDeviceFrameHtml(390, 844, 'MOB\u0130L \u00b7 MA\u011eAZA', `${BASE}/magaza/`));
+      if (reqUrl === '/__demo__/mobile-detail') return sendHtml(buildDeviceFrameHtml(390, 844, 'MOB\u0130L \u00b7 EV G\u00dcVENL\u0130\u011e\u0130 DETAY', `${BASE}/senaryolar/ev-guvenligi/`));
       if (reqUrl === '/__demo__/mobile-contact') return sendHtml(buildDeviceFrameHtml(390, 844, 'MOB\u0130L \u00b7 \u0130LET\u0130\u015e\u0130M', `${BASE}/iletisim/`));
       if (reqUrl === '/__demo__/tablet') return sendHtml(buildDeviceFrameHtml(768, 900, 'TABLET \u00b7 MA\u011eAZA', `${BASE}/magaza/`));
       if (reqUrl === '/__demo__/closing') return sendHtml(buildClosingHtml());
@@ -347,14 +342,18 @@ async function main() {
   const mark = (label) => { const s = (Date.now() - t0) / 1000; marks.push({ label, seconds: Number(s.toFixed(1)), timestamp: fmt(s) }); console.log(`[${fmt(s)}] ${label}`); };
 
   try {
-    // 01. INTRO & SIDE-BY-SIDE REFERENCE COMPARISONS (~32s)
+    // 01. INTRO & 4 LARGE 2-UP REFERENCE COMPARISONS (~32s)
     mark('Giriş ve Referans Tasarım Karşılaştırması');
     await page.goto(`${ORIGIN}/__demo__/intro`, { waitUntil: 'networkidle' });
-    await wait(5500);
-    await page.goto(`${ORIGIN}/__demo__/compare1`, { waitUntil: 'networkidle' });
-    await wait(9500);
-    await page.goto(`${ORIGIN}/__demo__/compare2`, { waitUntil: 'networkidle' });
-    await wait(9500);
+    await wait(5000);
+    await page.goto(`${ORIGIN}/__demo__/cmp-home`, { waitUntil: 'networkidle' });
+    await wait(6000);
+    await page.goto(`${ORIGIN}/__demo__/cmp-eco`, { waitUntil: 'networkidle' });
+    await wait(6000);
+    await page.goto(`${ORIGIN}/__demo__/cmp-shop`, { waitUntil: 'networkidle' });
+    await wait(6000);
+    await page.goto(`${ORIGIN}/__demo__/cmp-detail`, { waitUntil: 'networkidle' });
+    await wait(6000);
 
     // 02. DESKTOP HOME & INTERACTIVE CONTROLS (~46s)
     mark('Ana Sayfa, Hub Diyagramı ve Kontrol Paneli');
@@ -426,9 +425,11 @@ async function main() {
     await page.goto(`${ORIGIN}/__demo__/mobile-eco`, { waitUntil: 'networkidle' });
     await wait(4000);
     await page.goto(`${ORIGIN}/__demo__/mobile-shop`, { waitUntil: 'networkidle' });
-    await wait(4000);
+    await wait(3600);
+    await page.goto(`${ORIGIN}/__demo__/mobile-detail`, { waitUntil: 'networkidle' });
+    await wait(4200);
     await page.goto(`${ORIGIN}/__demo__/mobile-contact`, { waitUntil: 'networkidle' });
-    await wait(4000);
+    await wait(3600);
     await page.goto(`${ORIGIN}/__demo__/tablet`, { waitUntil: 'networkidle' });
     await wait(4500);
 

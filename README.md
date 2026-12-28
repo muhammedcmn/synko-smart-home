@@ -56,10 +56,10 @@ Measured directly against the live GitHub Pages URL (`https://muhammedcmn.github
 
 | Profile | Performance | Accessibility | Best Practices | SEO |
 | --- | :---: | :---: | :---: | :---: |
-| **Mobile** | **93** / 100 | **100** / 100 | **100** / 100 | **100** / 100 |
-| **Desktop** | **100** / 100 | **100** / 100 | **100** / 100 | **100** / 100 |
+| **Mobile** | **100** / 100 | **100** / 100 | **100** / 100 | **100** / 100 |
+| **Desktop** | **99** / 100 | **100** / 100 | **100** / 100 | **100** / 100 |
 
-Verified responsive checks across `390 px`, `768 px`, and `1440 px` on all routes (`/` TR, `/en/`, `/ekosistem/`, `/magaza/`, `/senaryolar/ev-guvenligi/`, `/iletisim/`, `/404.html`): **0 horizontal overflow, 0 broken images, 0 console errors**.
+Verified responsive checks across `390 px`, `768 px`, and `1440 px` on all routes (`/` TR, `/en/`, `/ekosistem/`, `/magaza/`, `/senaryolar/ev-guvenligi/`, `/iletisim/`, `/gizlilik/`, `/kullanim-kosullari/`, `/404.html`): **27 / 27 PASS — 0 horizontal overflow, 0 broken images, 0 console errors**.
 
 ## Credits & Attribution
 
