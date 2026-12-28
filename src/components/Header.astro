@@ -99,7 +99,7 @@ const enUrl = getAlternateUrl(routeKey, 'en');
       <a
         href={lang === 'tr' ? enUrl : trUrl}
         hreflang={lang === 'tr' ? 'en' : 'tr'}
-        aria-label={t.nav.langSwitchLabel}
+        aria-label={lang === 'tr' ? 'EN — Switch to English' : 'TR — Türkçeye geç'}
         class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--color-border)] px-3 text-xs font-semibold tracking-[0.06em] text-[var(--color-ink)] no-underline hover:bg-[var(--color-surface-subtle)]"
       >
         {lang === 'tr' ? 'EN' : 'TR'}

@@ -77,7 +77,7 @@ const listSchema = {
           <div class="border-b border-[var(--color-border)] pb-6">
             <div class="flex items-baseline justify-between">
               <span class="synko-label text-[var(--color-ink)]">{t.shop.catalogLabel}</span>
-              <span id="shop-count" class="text-xs text-[var(--color-muted-on-light)]">
+              <span id="shop-count" aria-live="polite" class="text-xs text-[var(--color-muted-on-light)]">
                 {PRODUCTS.length} {t.shop.foundLabel}
               </span>
             </div>
@@ -129,7 +129,7 @@ const listSchema = {
 
             <div class="mt-5 flex items-baseline justify-between border-t border-[var(--color-border)] pt-4">
               <span class="text-xs font-medium text-[var(--color-muted-on-light)]">{t.shop.setupTotal}</span>
-              <strong id="setup-total" class="text-xl font-semibold tabular-nums text-[var(--color-ink)]">€ 0</strong>
+              <strong id="setup-total" aria-live="polite" class="text-xl font-semibold tabular-nums text-[var(--color-ink)]">€ 0</strong>
             </div>
 
             <div class="mt-4">
