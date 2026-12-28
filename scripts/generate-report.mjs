@@ -359,7 +359,7 @@ async function build() {
                 para('ÖĞRENCİ BİLGİLERİ', { bold: true, size: 17, color: SUB, after: 70 }),
                 para('Ad Soyad:  Muhammed Enes ÇİMEN', { bold: true, size: 23, color: INK, after: 60 }),
                 para('Öğrenci No:  20251129026', { bold: true, size: 23, color: INK, after: 60 }),
-                para('Cep Telefonu:  0554 180 82 40', { bold: true, size: 20, color: INK, after: 60 }),
+                para(`Cep Telefonu:  ${process.env.STUDENT_PHONE || '[CEP TELEFONU]'}`, { bold: true, size: 20, color: INK, after: 60 }),
                 para('Konu:  Akıllı Ev (Öğrenci No Son Hane: 6 — Çift)', { size: 19, color: '26292E', after: 50 }),
                 para('Teslim Tarihi:  29.12.2026', { size: 19, color: '26292E', after: 0 }),
               ],
