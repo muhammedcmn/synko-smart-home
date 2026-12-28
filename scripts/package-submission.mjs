@@ -23,6 +23,15 @@ const EXCLUDE_TOP = new Set([
   'raw-assets',
   'deliverables',
   'lighthouse-reports',
+  'docs',
+]);
+
+const EXCLUDE_FILES = new Set([
+  'scripts/generate-report.mjs',
+  'scripts/package-submission.mjs',
+  'scripts/record-demo-video.mjs',
+  'scripts/verify-and-capture.mjs',
+  'scripts/capture-extra-views.mjs',
 ]);
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -37,7 +46,7 @@ function copyClean(src, dst, relBase = '') {
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
     if (!relBase && EXCLUDE_TOP.has(entry.name)) continue;
-    if (rel === 'docs/screenshots' || rel.startsWith('docs/screenshots')) continue;
+    if (EXCLUDE_FILES.has(rel)) continue;
     if (entry.name === 'Thumbs.db' || entry.name === '.DS_Store' || entry.name.endsWith('.log')) continue;
 
     if (nonAsciiRe.test(entry.name)) badNames.push(rel);
