@@ -14,7 +14,10 @@ const { product, lang, addLabel, addedLabel } = Astro.props;
 ---
 
 <article
-  class="group flex flex-col justify-between border border-transparent bg-[var(--color-surface)] transition-colors hover:border-[var(--color-border)]"
+  class:list={[
+    'group flex flex-col justify-between border border-transparent bg-[var(--color-surface)] transition-colors hover:border-[var(--color-border)]',
+    product.id === 'synko-hub' ? 'sm:col-span-2' : '',
+  ]}
   data-product-card
   data-category={product.category}
   data-price={product.price}
@@ -22,7 +25,12 @@ const { product, lang, addLabel, addedLabel } = Astro.props;
   data-id={product.id}
   data-name={product.name[lang]}
 >
-  <div class="relative aspect-square w-full overflow-hidden bg-[var(--color-surface-subtle)]">
+  <div
+    class:list={[
+      'relative w-full overflow-hidden bg-[var(--color-surface-subtle)]',
+      product.id === 'synko-hub' ? 'aspect-square sm:aspect-[16/9] xl:aspect-[2/1]' : 'aspect-square',
+    ]}
+  >
     <Image
       src={product.image}
       alt={product.alt[lang]}

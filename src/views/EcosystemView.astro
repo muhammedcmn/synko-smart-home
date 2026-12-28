@@ -55,7 +55,7 @@ const pillarImages = [
 
       <div class="bg-[var(--color-surface-subtle)] p-6 sm:p-10 lg:p-14">
         <div class="synko-grid-12 items-center gap-y-8">
-          <div class="space-y-4 md:col-span-6 lg:col-span-5">
+          <div class="flex flex-col gap-4 md:col-span-6 lg:col-span-5">
             <h1 class="synko-h2 m-0 text-[var(--color-ink)]">{t.ecosystem.title}</h1>
             <p class="m-0 max-w-md text-sm leading-relaxed text-[var(--color-muted-on-light)]">
               {t.ecosystem.subtitle}
@@ -90,13 +90,13 @@ const pillarImages = [
           <span class="text-sm font-medium text-[var(--color-ink)]">{t.ecosystem.label}</span>
         </div>
 
-        <ul class="m-0 list-none space-y-1 p-0 text-sm font-medium text-[var(--color-ink)] md:col-span-2 lg:col-span-3">
+        <ul class="m-0 flex list-none flex-col gap-1.5 p-0 text-sm font-medium text-[var(--color-ink)] md:col-span-2 lg:col-span-3">
           {t.ecosystem.pillarsList.map((pillar) => (
             <li>{pillar}</li>
           ))}
         </ul>
 
-        <div class="space-y-5 md:col-span-2 lg:col-span-5">
+        <div class="flex flex-col gap-5 md:col-span-2 lg:col-span-5">
           <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">
             {t.ecosystem.overviewText}
           </p>
@@ -108,31 +108,76 @@ const pillarImages = [
     </div>
   </section>
 
-  <!-- 4-Pillar Architectural Visual Grid -->
+  <!-- 4-Pillar Asymmetric Architectural Grid (Matches SYNKO Ecosystem Layout) -->
   <section class="bg-[var(--color-surface)] pb-[var(--section-py-lg)]" data-reveal>
     <div class="synko-container">
-      <div class="synko-grid-12 gap-y-10">
-        {t.ecosystem.cards.map((card, i) => (
-          <article class="flex flex-col justify-between gap-4 md:col-span-3 lg:col-span-3">
-            <div class="aspect-square overflow-hidden bg-[var(--color-surface-subtle)]">
-              <Image
-                src={pillarImages[i].src}
-                alt={pillarImages[i].alt}
-                width={720}
-                height={720}
-                loading="lazy"
-                class="h-full w-full object-cover"
-              />
+      <div class="synko-grid-12 items-start gap-y-10">
+        <!-- 01 Comfort (Wide Editorial Anchor) -->
+        <article id="lighting" class="flex flex-col justify-between gap-4 md:col-span-6 lg:col-span-5" data-reveal data-reveal-delay="1">
+          <div class="aspect-[4/3] overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={pillarImages[0].src}
+              alt={pillarImages[0].alt}
+              width={900}
+              height={675}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="flex flex-col gap-2 border-t border-[var(--color-border)] pt-4">
+            <div class="flex items-baseline justify-between">
+              <span class="synko-label text-[var(--color-muted-on-light)]">{t.ecosystem.cards[0].num}</span>
+              <h2 class="synko-card-title m-0 text-[var(--color-ink)]">{t.ecosystem.cards[0].title}</h2>
             </div>
-            <div class="space-y-2 border-t border-[var(--color-border)] pt-4">
-              <div class="flex items-baseline justify-between">
-                <span class="synko-label text-[var(--color-muted-on-light)]">{card.num}</span>
-                <h2 class="synko-card-title m-0 text-[var(--color-ink)]">{card.title}</h2>
+            <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{t.ecosystem.cards[0].text}</p>
+          </div>
+        </article>
+
+        <!-- 02 Security (Compact Vertical Accent) -->
+        <article class="flex flex-col justify-between gap-4 md:col-span-3 lg:col-span-3" data-reveal data-reveal-delay="2">
+          <div class="aspect-[4/5] overflow-hidden bg-[var(--color-surface-subtle)]">
+            <Image
+              src={pillarImages[1].src}
+              alt={pillarImages[1].alt}
+              width={640}
+              height={800}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="flex flex-col gap-2 border-t border-[var(--color-border)] pt-4">
+            <div class="flex items-baseline justify-between">
+              <span class="synko-label text-[var(--color-muted-on-light)]">{t.ecosystem.cards[1].num}</span>
+              <h2 class="synko-card-title m-0 text-[var(--color-ink)]">{t.ecosystem.cards[1].title}</h2>
+            </div>
+            <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{t.ecosystem.cards[1].text}</p>
+          </div>
+        </article>
+
+        <!-- 03 Automation & 04 Energy Efficiency (Paired Right Column) -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-3 md:grid-cols-1 lg:col-span-4 lg:grid-cols-2 lg:pt-20">
+          {t.ecosystem.cards.slice(2).map((card, idx) => (
+            <article class="flex flex-col justify-between gap-4" data-reveal data-reveal-delay={String(idx + 2)}>
+              <div class="aspect-square overflow-hidden bg-[var(--color-surface-subtle)]">
+                <Image
+                  src={pillarImages[idx + 2].src}
+                  alt={pillarImages[idx + 2].alt}
+                  width={560}
+                  height={560}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
               </div>
-              <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{card.text}</p>
-            </div>
-          </article>
-        ))}
+              <div class="flex flex-col gap-2 border-t border-[var(--color-border)] pt-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="synko-label text-[var(--color-muted-on-light)]">{card.num}</span>
+                  <h2 class="synko-card-title m-0 text-[var(--color-ink)]">{card.title}</h2>
+                </div>
+                <p class="m-0 text-xs leading-relaxed text-[var(--color-muted-on-light)]">{card.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -141,7 +186,7 @@ const pillarImages = [
   <section class="bg-[var(--color-ink)] text-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
     <div class="synko-container">
       <div class="synko-grid-12 gap-y-10">
-        <div class="space-y-4 md:col-span-6 lg:col-span-4">
+        <div class="flex flex-col gap-4 md:col-span-6 lg:col-span-4">
           <h2 class="synko-h3 m-0">{t.ecosystem.protocolsTitle}</h2>
           <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
             {t.ecosystem.protocolsDesc}

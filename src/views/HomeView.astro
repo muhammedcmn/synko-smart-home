@@ -53,7 +53,7 @@ const mosaicTiles = [
       <div class="synko-grid-12 items-stretch gap-y-8">
         <!-- Left Copy + Oversized SYNKO Wordmark -->
         <div class="flex flex-col justify-between gap-10 md:col-span-6 lg:col-span-6">
-          <div class="max-w-lg space-y-5 pt-2 md:pt-10">
+          <div class="flex max-w-lg flex-col gap-5 pt-2 md:pt-10">
             <h2 class="synko-h2 m-0 text-[var(--color-ink)]">{t.home.heroHeadline}</h2>
             <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)] sm:text-[15px]">
               {t.home.heroIntro}
@@ -101,7 +101,7 @@ const mosaicTiles = [
           <span class="synko-label text-[var(--color-ink)]">{t.home.ecosystemKicker}</span>
         </div>
 
-        <div class="space-y-5 md:col-span-6 lg:col-span-5">
+        <div class="flex flex-col gap-5 md:col-span-6 lg:col-span-5">
           <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.ecosystemTitle}</h2>
           <p class="m-0 max-w-lg text-sm leading-relaxed text-[var(--color-muted-on-light)]">
             {t.home.ecosystemDesc}
@@ -135,59 +135,79 @@ const mosaicTiles = [
         </div>
       </div>
 
-      <!-- Interactive Isometric Hub Diagram with 4 Subsystem Callouts -->
-      <div class="synko-grid-12 mt-14 items-center gap-y-6">
-        <!-- Left Callouts -->
-        <div class="flex flex-col gap-4 md:col-span-2 lg:col-span-3">
-          {HUB_SUBSYSTEMS.slice(0, 2).map((sub, i) => (
-            <button
-              type="button"
-              data-hub-btn={sub.id}
-              aria-pressed={i === 0 ? 'true' : 'false'}
-              class:list={[
-                'min-h-[44px] w-full cursor-pointer border p-4 text-left transition-colors',
-                i === 0
-                  ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-surface)]'
-                  : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]',
-              ]}
-            >
-              <span class="synko-label block">{sub.label[lang]}</span>
-              <span class="mt-1 block text-xs opacity-80">{sub.short[lang]}</span>
-            </button>
-          ))}
-        </div>
+      <!-- Interactive Isometric Hub Diagram with Radial Leader Lines & 4 Subsystem Callouts -->
+      <div class="relative mt-14">
+        <!-- Architectural radial connector lines (desktop) -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 440"
+          fill="none"
+          class="pointer-events-none absolute inset-0 z-0 hidden h-full w-full lg:block"
+          preserveAspectRatio="none"
+        >
+          <polyline points="295,125 385,125 460,185" stroke="#BFC1C3" stroke-width="1.2" />
+          <circle cx="460" cy="185" r="4" fill="#161616" />
+          <polyline points="295,315 385,315 465,255" stroke="#BFC1C3" stroke-width="1.2" />
+          <circle cx="465" cy="255" r="4" fill="#161616" />
+          <polyline points="905,125 815,125 740,185" stroke="#BFC1C3" stroke-width="1.2" />
+          <circle cx="740" cy="185" r="4" fill="#161616" />
+          <polyline points="905,315 815,315 735,255" stroke="#BFC1C3" stroke-width="1.2" />
+          <circle cx="735" cy="255" r="4" fill="#161616" />
+        </svg>
 
-        <!-- Centered Isometric Hub -->
-        <div class="md:col-span-2 lg:col-span-6">
-          <div class="mx-auto max-w-[460px] overflow-hidden bg-[var(--color-surface)]">
-            <Image
-              src={SHARED_IMAGES.hubIsometric}
-              alt={
-                lang === 'tr'
-                  ? 'SYNKO çift kadranlı kontrol merkezinin izometrik yan görünümü'
-                  : 'Isometric three-quarter view of the dual-dial SYNKO smart home hub'
-              }
-              width={920}
-              height={920}
-              loading="lazy"
-              class="h-auto w-full object-contain"
-            />
+        <div class="synko-grid-12 relative z-10 items-center gap-y-6">
+          <!-- Left Callouts -->
+          <div class="flex flex-col gap-6 md:col-span-2 lg:col-span-3 lg:gap-16">
+            {HUB_SUBSYSTEMS.slice(0, 2).map((sub, i) => (
+              <button
+                type="button"
+                data-hub-btn={sub.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-[44px] w-full cursor-pointer border p-4 text-left transition-colors',
+                  i === 0
+                    ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-surface)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]',
+                ]}
+              >
+                <span class="synko-label block">{sub.label[lang]}</span>
+                <span class="mt-1 block text-xs opacity-80">{sub.short[lang]}</span>
+              </button>
+            ))}
           </div>
-        </div>
 
-        <!-- Right Callouts -->
-        <div class="flex flex-col gap-4 md:col-span-2 lg:col-span-3">
-          {HUB_SUBSYSTEMS.slice(2, 4).map((sub) => (
-            <button
-              type="button"
-              data-hub-btn={sub.id}
-              aria-pressed="false"
-              class="min-h-[44px] w-full cursor-pointer border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-left text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
-            >
-              <span class="synko-label block">{sub.label[lang]}</span>
-              <span class="mt-1 block text-xs opacity-80">{sub.short[lang]}</span>
-            </button>
-          ))}
+          <!-- Centered Isometric Hub -->
+          <div class="md:col-span-2 lg:col-span-6">
+            <div class="mx-auto max-w-[460px] overflow-hidden bg-[var(--color-surface)]">
+              <Image
+                src={SHARED_IMAGES.hubIsometric}
+                alt={
+                  lang === 'tr'
+                    ? 'SYNKO çift kadranlı kontrol merkezinin izometrik yan görünümü'
+                    : 'Isometric three-quarter view of the dual-dial SYNKO smart home hub'
+                }
+                width={920}
+                height={920}
+                loading="lazy"
+                class="h-auto w-full object-contain"
+              />
+            </div>
+          </div>
+
+          <!-- Right Callouts -->
+          <div class="flex flex-col gap-6 md:col-span-2 lg:col-span-3 lg:gap-16">
+            {HUB_SUBSYSTEMS.slice(2, 4).map((sub) => (
+              <button
+                type="button"
+                data-hub-btn={sub.id}
+                aria-pressed="false"
+                class="min-h-[44px] w-full cursor-pointer border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-left text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+              >
+                <span class="synko-label block">{sub.label[lang]}</span>
+                <span class="mt-1 block text-xs opacity-80">{sub.short[lang]}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -205,7 +225,7 @@ const mosaicTiles = [
         )}
         class="mt-8 flex flex-col justify-between gap-4 border-t border-b border-[var(--color-border)] py-5 sm:flex-row sm:items-center"
       >
-        <div class="space-y-1">
+        <div class="flex flex-col gap-1">
           <span class="synko-label text-[var(--color-muted-on-light)]">{t.home.ecosystemHint}</span>
           <p id="hub-detail-title" class="m-0 text-base font-semibold text-[var(--color-ink)]">
             {HUB_SUBSYSTEMS[0].label[lang]}
@@ -234,7 +254,7 @@ const mosaicTiles = [
       <div class="synko-grid-12 gap-y-10">
         <!-- Left Description + Mobile-Matching 4 Callouts -->
         <div class="flex flex-col justify-between gap-10 md:col-span-6 lg:col-span-4">
-          <div class="space-y-4">
+          <div class="flex flex-col gap-4">
             <div class="flex items-center gap-2">
               <SynkoMark class="h-4 w-4 text-[var(--color-ink)]" />
               <span class="synko-label text-[var(--color-ink)]">{t.home.glanceKicker}</span>
@@ -245,9 +265,9 @@ const mosaicTiles = [
             </p>
           </div>
 
-          <ul class="m-0 list-none space-y-5 border-t border-[var(--color-border)] p-0 pt-6">
+          <ul class="m-0 flex list-none flex-col gap-5 border-t border-[var(--color-border)] p-0 pt-6">
             {t.home.glanceFeatures.map((feat) => (
-              <li class="space-y-1">
+              <li class="flex flex-col gap-1">
                 <span class="synko-label block text-[var(--color-ink)]">{feat.title}</span>
                 <span class="block text-sm text-[var(--color-muted-on-light)]">{feat.text}</span>
               </li>
@@ -323,7 +343,7 @@ const mosaicTiles = [
             <!-- Live Metrics Grid -->
             <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <!-- Temperature Stepper -->
-              <div class="space-y-2">
+              <div class="flex flex-col gap-2">
                 <span class="synko-label block text-[var(--color-muted-on-light)]">{t.home.dashboardTemp}</span>
                 <div class="flex items-center gap-3">
                   <button
@@ -349,7 +369,7 @@ const mosaicTiles = [
               </div>
 
               <!-- Lighting Dimmer Range -->
-              <div class="space-y-2">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between">
                   <label for="sim-light-range" class="synko-label text-[var(--color-muted-on-light)]">
                     {t.home.dashboardLight}
@@ -371,7 +391,7 @@ const mosaicTiles = [
               </div>
 
               <!-- Live Energy Readout -->
-              <div class="space-y-2">
+              <div class="flex flex-col gap-2">
                 <span class="synko-label block text-[var(--color-muted-on-light)]">{t.home.dashboardPower}</span>
                 <p id="sim-power" class="m-0 flex min-h-[44px] items-center text-2xl font-medium tabular-nums text-[var(--color-ink)]">
                   1.2 kW
@@ -379,7 +399,7 @@ const mosaicTiles = [
               </div>
 
               <!-- Security & Online Status -->
-              <div class="space-y-2">
+              <div class="flex flex-col gap-2">
                 <span class="synko-label block text-[var(--color-muted-on-light)]">{t.home.dashboardLock}</span>
                 <p id="sim-lock" class="m-0 flex min-h-[44px] items-center text-base font-semibold text-[var(--color-ink)]">
                   {ROOM_PRESETS[0].lockStatus[lang]} · {ROOM_PRESETS[0].devicesOnline} {lang === 'tr' ? 'cihaz' : 'online'}
@@ -472,9 +492,9 @@ const mosaicTiles = [
 
   <!-- 5. EDITORIAL MOSAIC + BUILD YOUR HOME + SIMPLE LIVING -->
   <section class="bg-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
-    <div class="synko-container space-y-20 md:space-y-28">
+    <div class="synko-container flex flex-col gap-20 md:gap-28">
       <!-- Header + 6-tile monochrome product grid -->
-      <div class="space-y-10">
+      <div class="flex flex-col gap-10">
         <div class="synko-grid-12 items-end gap-y-4">
           <div class="md:col-span-4 lg:col-span-6">
             <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.mosaicTitle}</h2>
@@ -535,7 +555,7 @@ const mosaicTiles = [
           </div>
         </div>
 
-        <div class="space-y-5 md:col-span-3 lg:col-span-5 lg:col-start-8">
+        <div class="flex flex-col gap-5 md:col-span-3 lg:col-span-5 lg:col-start-8">
           <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.buildTitle}</h2>
           <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{t.home.buildDesc}</p>
           <Button href={getRouteUrl('shop', lang)} variant="outline-light">
@@ -546,7 +566,7 @@ const mosaicTiles = [
 
       <!-- Smart Living. Made Simple. -->
       <div class="synko-grid-12 items-end gap-y-8 border-t border-[var(--color-border)] pt-14">
-        <div class="space-y-5 md:col-span-3 lg:col-span-5">
+        <div class="flex flex-col gap-5 md:col-span-3 lg:col-span-5">
           <h2 class="synko-h3 m-0 text-[var(--color-ink)]">{t.home.simpleTitle}</h2>
           <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{t.home.simpleDesc}</p>
           <Button href={getRouteUrl('scenarioSecurity', lang)} variant="outline-light">

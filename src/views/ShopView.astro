@@ -73,17 +73,17 @@ const listSchema = {
       <!-- Main 12-Col Shop Layout (Left Filter Sidebar + Right Product Grid) -->
       <div class="synko-grid-12 items-start gap-y-10">
         <!-- Sidebar Filters + Live Setup Estimator -->
-        <aside class="space-y-8 md:col-span-6 lg:col-span-3 lg:sticky lg:top-[calc(var(--header-height)+24px)]">
+        <aside class="flex flex-col gap-8 md:col-span-6 lg:col-span-3 lg:sticky lg:top-[calc(var(--header-height)+24px)]">
           <div class="border-b border-[var(--color-border)] pb-6">
             <div class="flex items-baseline justify-between">
-              <span class="synko-label text-[var(--color-ink)]">{t.shop.catalogLabel}</span>
+              <h2 class="synko-label m-0 text-[var(--color-ink)]">{t.shop.catalogLabel}</h2>
               <span id="shop-count" aria-live="polite" class="text-xs text-[var(--color-muted-on-light)]">
                 {PRODUCTS.length} {t.shop.foundLabel}
               </span>
             </div>
           </div>
 
-          <div class="space-y-3 border-b border-[var(--color-border)] pb-6">
+          <div class="flex flex-col gap-3 border-b border-[var(--color-border)] pb-6">
             <span class="synko-label block text-[var(--color-ink)]">{t.shop.typeLabel}</span>
             <div class="flex flex-wrap gap-2 lg:flex-col" role="group" aria-label={t.shop.typeLabel}>
               {filterEntries.map((entry, idx) => (
@@ -113,7 +113,7 @@ const listSchema = {
             class="border border-[var(--color-ink)] bg-[var(--color-surface-subtle)] p-5"
           >
             <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
-              <span class="synko-label text-[var(--color-ink)]">{t.shop.setupTitle}</span>
+              <h2 class="synko-label m-0 text-[var(--color-ink)]">{t.shop.setupTitle}</h2>
               <button
                 type="button"
                 id="setup-clear-btn"
@@ -123,7 +123,7 @@ const listSchema = {
               </button>
             </div>
 
-            <div id="setup-list" class="mt-4 space-y-2 text-sm text-[var(--color-muted-on-light)]">
+            <div id="setup-list" class="mt-4 flex flex-col gap-2 text-sm text-[var(--color-muted-on-light)]">
               <p class="m-0 text-xs">{t.shop.setupEmpty}</p>
             </div>
 
@@ -187,10 +187,27 @@ const listSchema = {
     if (!grid) return;
     let visibleCount = 0;
 
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('category');
+    if (catParam && ['hub', 'sensors', 'climate', 'security'].includes(catParam)) {
+      activeFilter = catParam;
+      filterBtns.forEach((b) => {
+        const isActive = b.dataset.filterBtn === activeFilter;
+        b.setAttribute('aria-pressed', String(isActive));
+        b.classList.toggle('border-[var(--color-ink)]', isActive);
+        b.classList.toggle('bg-[var(--color-ink)]', isActive);
+        b.classList.toggle('text-[var(--color-surface)]', isActive);
+        b.classList.toggle('border-[var(--color-border)]', !isActive);
+        b.classList.toggle('bg-[var(--color-surface)]', !isActive);
+        b.classList.toggle('text-[var(--color-ink)]', !isActive);
+      });
+    }
+
     cards.forEach((card) => {
       const cat = card.dataset.category || '';
       const match = activeFilter === 'all' || cat === activeFilter;
       card.classList.toggle('hidden', !match);
+      card.classList.toggle('sm:col-span-2', activeFilter === 'all' && card.dataset.id === 'synko-hub');
       if (match) visibleCount++;
     });
 
@@ -225,6 +242,7 @@ const listSchema = {
   });
 
   sortSelect?.addEventListener('change', applyFilterAndSort);
+  applyFilterAndSort();
 
   // Interactive Setup Estimator
   const estimator = document.getElementById('setup-estimator');
