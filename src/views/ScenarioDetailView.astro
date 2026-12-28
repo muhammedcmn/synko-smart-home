@@ -93,13 +93,13 @@ const bundleSchema = {
 
       <div class="synko-grid-12 items-start gap-y-12">
         <!-- Left Specification Table -->
-        <div class="space-y-6 md:col-span-6 lg:col-span-6">
+        <div class="flex flex-col gap-6 md:col-span-6 lg:col-span-6">
           <div class="flex items-baseline justify-between border-b border-[var(--color-border)] pb-4">
             <span class="synko-label text-[var(--color-muted-on-light)]">{t.scenario.code}</span>
             <span class="synko-label text-[var(--color-ink)]">SYNKO</span>
           </div>
 
-          <div class="space-y-3">
+          <div class="flex flex-col gap-3">
             <h1 class="synko-h2 m-0 text-[var(--color-ink)]">{t.scenario.title}</h1>
             <p class="m-0 max-w-xl text-sm leading-relaxed text-[var(--color-muted-on-light)]">
               {t.scenario.subtitle}
@@ -107,7 +107,7 @@ const bundleSchema = {
           </div>
 
           <!-- Interactive Home Scale Selector -->
-          <div class="space-y-2.5 pt-2">
+          <div class="flex flex-col gap-2.5 pt-2">
             <span class="synko-label block text-[var(--color-ink)]">{t.scenario.scaleLabel}</span>
             <div
               id="scale-selector"
@@ -183,7 +183,7 @@ const bundleSchema = {
         </div>
 
         <!-- Right Interactive Gallery Showcase -->
-        <div class="space-y-4 md:col-span-6 lg:col-span-6">
+        <div class="flex flex-col gap-4 md:col-span-6 lg:col-span-6">
           <div class="aspect-square w-full overflow-hidden bg-[var(--color-surface-subtle)]">
             {galleryItems.map((item, i) => (
               <div data-gallery-main={item.id} class={i === 0 ? 'h-full w-full' : 'hidden h-full w-full'}>
@@ -232,7 +232,7 @@ const bundleSchema = {
 
   <!-- Related Scenarios (3-Col Monochrome Editorial Cards) -->
   <section class="bg-[var(--color-ink)] text-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
-    <div class="synko-container space-y-10">
+    <div class="synko-container flex flex-col gap-10">
       <div class="flex items-end justify-between border-b border-[var(--color-border-dark)] pb-5">
         <h2 class="synko-h3 m-0">{t.scenario.relatedTitle}</h2>
         <span class="synko-label text-[var(--color-muted-on-dark)]">SYNKO</span>
@@ -252,7 +252,7 @@ const bundleSchema = {
               />
             </div>
             <div class="flex flex-1 flex-col justify-between gap-5 p-6">
-              <div class="space-y-2">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-baseline justify-between">
                   <span class="synko-label text-[var(--color-muted-on-dark)]">{rel.code}</span>
                   <span class="text-sm font-semibold tabular-nums">{rel.price}</span>

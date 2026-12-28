@@ -219,36 +219,59 @@
   pointer-events: none;
 }
 
-/* Custom Range Input (Dashboard Slider) */
+/* Custom Range Input (Dashboard Slider — true 44px touch target + visible focus ring) */
 input[type='range'].synko-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  height: 44px;
+  min-height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].synko-range::-webkit-slider-runnable-track {
+  width: 100%;
   height: 2px;
   background: var(--color-border);
-  outline: none;
-  cursor: pointer;
 }
 
 input[type='range'].synko-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
   background: var(--color-ink);
   border: 2px solid var(--color-surface);
   box-shadow: 0 0 0 1px var(--color-ink);
   cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-synko);
+}
+
+input[type='range'].synko-range:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+input[type='range'].synko-range::-moz-range-track {
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
 }
 
 input[type='range'].synko-range::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   background: var(--color-ink);
   border: 2px solid var(--color-surface);
   border-radius: 0;
   box-shadow: 0 0 0 1px var(--color-ink);
   cursor: pointer;
+}
+
+input[type='range'].synko-range:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 /* Scroll Reveal Animation (Progressively Enhanced) */
@@ -264,6 +287,10 @@ input[type='range'].synko-range::-moz-range-thumb {
   opacity: 1;
   transform: translateY(0);
 }
+
+.js-enabled [data-reveal-delay='1'] { transition-delay: 80ms; }
+.js-enabled [data-reveal-delay='2'] { transition-delay: 160ms; }
+.js-enabled [data-reveal-delay='3'] { transition-delay: 240ms; }
 
 /* Skip Link for Keyboard Accessibility */
 .skip-link {
@@ -301,5 +328,6 @@ input[type='range'].synko-range::-moz-range-thumb {
   .js-enabled [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    transition-delay: 0ms !important;
   }
 }

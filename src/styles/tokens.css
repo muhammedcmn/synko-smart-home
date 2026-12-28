@@ -25,8 +25,8 @@
 
   /* 8-Tier SYNKO Typographic Scale (Responsive Fluid Mapping) */
   --text-h1: clamp(4.15rem, 13.7vw, 16.4375rem);     /* 263px on 1920px */
-  --text-h2: clamp(2rem, 4.86vw, 4.375rem);          /* 70px */
-  --text-h3: clamp(1.625rem, 3.47vw, 3.125rem);      /* 50px */
+  --text-h2: clamp(2rem, 3.65vw, 4.375rem);          /* ~52.5px on 1440px, 70px on 1920px */
+  --text-h3: clamp(1.5rem, 2.6vw, 3.125rem);         /* ~37.5px on 1440px, 50px on 1920px */
   --text-h4: 1.25rem;                                /* 20px */
   --text-body: 1rem;                                 /* 16px */
   --text-menu: 1rem;                                 /* 16px */
