@@ -8,6 +8,8 @@
   /* Core Palette (Exact Style Guide HEX + WCAG AA Light-Mode Secondary) */
   --color-ink: #161616;
   --color-ink-hover: #2A2B2E;
+  --color-surface-dark-elevated: #1C1D20;
+  --color-surface-dark-card: #242528;
   --color-muted-on-dark: #8A8D90;      /* Contrast 5.5:1 on #161616 */
   --color-muted-on-light: #595C60;     /* Contrast 6.7:1 on #FFFFFF / #F3F4F5 */
   --color-border: #BFC1C3;

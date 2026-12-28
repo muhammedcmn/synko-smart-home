@@ -21,7 +21,7 @@ const { lang, t } = Astro.props;
     <div class="synko-grid-12 gap-y-12 border-b border-[var(--color-border-dark)] pb-14">
       <div class="flex flex-col justify-between gap-10 md:col-span-6 lg:col-span-5">
         <div class="flex items-end gap-4">
-          <div class="h-20 w-20 shrink-0 overflow-hidden bg-[#242528]">
+          <div class="h-20 w-20 shrink-0 overflow-hidden bg-[var(--color-surface-dark-card)]">
             <Image
               src={SHARED_IMAGES.livingRoom}
               alt={lang === 'tr' ? 'SYNKO mimari yaşam alanı' : 'SYNKO architectural living space'}
@@ -133,7 +133,7 @@ const { lang, t } = Astro.props;
             href="https://www.behance.net/gallery/259161539/SYNKO-Smart-Home-Website-Dashboard"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-[var(--color-muted-on-dark)] underline-offset-4 hover:text-[var(--color-surface)] hover:underline"
+            class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-dark)] underline-offset-4 hover:text-[var(--color-surface)] hover:underline"
           >
             {t.footer.credit}
           </a>

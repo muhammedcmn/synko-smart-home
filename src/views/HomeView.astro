@@ -145,14 +145,14 @@ const mosaicTiles = [
           class="pointer-events-none absolute inset-0 z-0 hidden h-full w-full lg:block"
           preserveAspectRatio="none"
         >
-          <polyline points="295,125 385,125 460,185" stroke="#BFC1C3" stroke-width="1.2" />
-          <circle cx="460" cy="185" r="4" fill="#161616" />
-          <polyline points="295,315 385,315 465,255" stroke="#BFC1C3" stroke-width="1.2" />
-          <circle cx="465" cy="255" r="4" fill="#161616" />
-          <polyline points="905,125 815,125 740,185" stroke="#BFC1C3" stroke-width="1.2" />
-          <circle cx="740" cy="185" r="4" fill="#161616" />
-          <polyline points="905,315 815,315 735,255" stroke="#BFC1C3" stroke-width="1.2" />
-          <circle cx="735" cy="255" r="4" fill="#161616" />
+          <polyline points="295,125 385,125 460,185" stroke="var(--color-border)" stroke-width="1.2" />
+          <circle cx="460" cy="185" r="4" fill="var(--color-ink)" />
+          <polyline points="295,315 385,315 465,255" stroke="var(--color-border)" stroke-width="1.2" />
+          <circle cx="465" cy="255" r="4" fill="var(--color-ink)" />
+          <polyline points="905,125 815,125 740,185" stroke="var(--color-border)" stroke-width="1.2" />
+          <circle cx="740" cy="185" r="4" fill="var(--color-ink)" />
+          <polyline points="905,315 815,315 735,255" stroke="var(--color-border)" stroke-width="1.2" />
+          <circle cx="735" cy="255" r="4" fill="var(--color-ink)" />
         </svg>
 
         <div class="synko-grid-12 relative z-10 items-center gap-y-6">
@@ -431,7 +431,7 @@ const mosaicTiles = [
     </div>
   </section>
 
-  <!-- 4. DARK CONTRAST BAND (#161616 — "ONE COMMAND INSTEAD OF MULTIPLE ACTIONS.") -->
+  <!-- 4. DARK CONTRAST BAND (var(--color-ink) — "ONE COMMAND INSTEAD OF MULTIPLE ACTIONS.") -->
   <section class="bg-[var(--color-ink)] text-[var(--color-surface)] py-[var(--section-py-lg)]" data-reveal>
     <div class="synko-container">
       <div class="synko-grid-12 gap-y-8">
@@ -444,7 +444,7 @@ const mosaicTiles = [
         </div>
 
         <div class="md:col-span-3 lg:col-span-4">
-          <div class="aspect-[4/3] w-full overflow-hidden bg-[#242528]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-dark-card)]">
             <Image
               src={SHARED_IMAGES.dashboardTablet}
               alt={
@@ -594,7 +594,7 @@ const mosaicTiles = [
     </div>
   </section>
 
-  <!-- 6. FAQ ACCORDION (#161616) -->
+  <!-- 6. FAQ ACCORDION (var(--color-ink)) -->
   <FaqAccordion lang={lang} t={t} />
 </BaseLayout>
 
