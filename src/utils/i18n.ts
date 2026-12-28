@@ -1,6 +1,6 @@
 export type Lang = 'tr' | 'en';
 
-export type RouteKey = 'home' | 'ecosystem' | 'shop' | 'scenarioSecurity' | 'contact';
+export type RouteKey = 'home' | 'ecosystem' | 'shop' | 'scenarioSecurity' | 'contact' | 'privacy' | 'terms';
 
 export const ROUTE_MAP: Record<RouteKey, Record<Lang, string>> = {
   home: {
@@ -22,6 +22,14 @@ export const ROUTE_MAP: Record<RouteKey, Record<Lang, string>> = {
   contact: {
     tr: '/iletisim/',
     en: '/en/contact/',
+  },
+  privacy: {
+    tr: '/gizlilik/',
+    en: '/en/privacy/',
+  },
+  terms: {
+    tr: '/kullanim-kosullari/',
+    en: '/en/terms/',
   },
 };
 

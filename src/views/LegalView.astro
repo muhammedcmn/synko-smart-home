@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import type { Lang } from '../utils/i18n';
+import { getRouteUrl } from '../utils/i18n';
+import type { Dictionary } from '../data/tr';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+  kind: 'privacy' | 'terms';
+}
+
+const { lang, t, kind } = Astro.props;
+const isPrivacy = kind === 'privacy';
+const routeKey = isPrivacy ? 'privacy' : 'terms';
+const title = isPrivacy ? t.meta.privacyTitle : t.meta.termsTitle;
+const description = isPrivacy ? t.meta.privacyDesc : t.meta.termsDesc;
+const heading = isPrivacy ? t.legal.privacyHeading : t.legal.termsHeading;
+const intro = isPrivacy ? t.legal.privacyIntro : t.legal.termsIntro;
+const sections = isPrivacy ? t.legal.privacySections : t.legal.termsSections;
+---
+
+<BaseLayout lang={lang} routeKey={routeKey} t={t} title={title} description={description}>
+  <section class="bg-[var(--color-surface)] pt-6 pb-[var(--section-py-lg)]">
+    <div class="synko-container">
+      <nav aria-label={t.nav.breadcrumbLabel} class="mb-6">
+        <ol class="m-0 flex list-none items-center gap-2 p-0 text-xs text-[var(--color-muted-on-light)]">
+          <li>
+            <a href={getRouteUrl('home', lang)} class="text-[var(--color-muted-on-light)] no-underline hover:text-[var(--color-ink)]">
+              {t.nav.home}
+            </a>
+          </li>
+          <li aria-hidden="true">&gt;</li>
+          <li aria-current="page" class="font-semibold text-[var(--color-ink)]">{heading}</li>
+        </ol>
+      </nav>
+
+      <div class="synko-grid-12 border-t border-[var(--color-border)] pt-10 gap-y-10">
+        <div class="flex flex-col gap-4 md:col-span-6 lg:col-span-5">
+          <span class="synko-label text-[var(--color-muted-on-light)]">{t.legal.updatedLabel}</span>
+          <h1 class="synko-h2 m-0 text-[var(--color-ink)]">{heading}</h1>
+          <p class="m-0 max-w-md text-sm leading-relaxed text-[var(--color-muted-on-light)]">{intro}</p>
+          <div class="pt-2">
+            <Button href={getRouteUrl('home', lang)} variant="outline-light">
+              {lang === 'tr' ? 'Ana Sayfaya Dön' : 'Back to Home'}
+            </Button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 md:col-span-6 lg:col-span-6 lg:col-start-7">
+          {sections.map((sec) => (
+            <article class="flex flex-col gap-2 border-b border-[var(--color-border)] pb-6">
+              <h2 class="synko-h4 m-0 text-[var(--color-ink)]">{sec.title}</h2>
+              <p class="m-0 text-sm leading-relaxed text-[var(--color-muted-on-light)]">{sec.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
