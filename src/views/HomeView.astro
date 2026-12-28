@@ -30,7 +30,7 @@ const faqSchema = {
 };
 
 const mosaicTiles = [
-  { src: SHARED_IMAGES.prodSensor, alt: lang === 'tr' ? 'SYNKO hareket sensörü' : 'SYNKO motion sensor' },
+  { src: SHARED_IMAGES.editorialPortrait, alt: lang === 'tr' ? 'Minimalist monokrom mimari yaşam portresi' : 'Minimalist monochrome architectural living portrait' },
   { src: SHARED_IMAGES.prodThermostat, alt: lang === 'tr' ? 'SYNKO akıllı termostat' : 'SYNKO smart thermostat' },
   { src: SHARED_IMAGES.prodSmoke, alt: lang === 'tr' ? 'SYNKO duman dedektörü' : 'SYNKO smoke detector' },
   { src: SHARED_IMAGES.prodCamera, alt: lang === 'tr' ? 'SYNKO güvenlik kamerası' : 'SYNKO security camera' },
@@ -574,8 +574,8 @@ const mosaicTiles = [
           </Button>
         </div>
 
-        <div class="md:col-span-3 lg:col-span-6 lg:col-start-7">
-          <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-subtle)]">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-3 lg:col-span-7 lg:col-start-6">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-subtle)] sm:aspect-square">
             <Image
               src={SHARED_IMAGES.bedroomMinimal}
               alt={
@@ -583,10 +583,24 @@ const mosaicTiles = [
                   ? 'Gömme tavan aydınlatmalı minimalist monokrom akıllı yatak odası'
                   : 'Minimalist monochrome smart bedroom with recessed architectural lighting'
               }
-              width={1000}
-              height={750}
+              width={900}
+              height={900}
               loading="lazy"
               class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-subtle)] sm:aspect-square">
+            <Image
+              src={SHARED_IMAGES.editorialPortrait}
+              alt={
+                lang === 'tr'
+                  ? 'Sakin ve minimalist monokrom yaşam alanını yansıtan editoryal portre'
+                  : 'Minimalist monochrome editorial portrait reflecting serene smart living'
+              }
+              width={800}
+              height={800}
+              loading="lazy"
+              class="h-full w-full object-cover object-top"
             />
           </div>
         </div>

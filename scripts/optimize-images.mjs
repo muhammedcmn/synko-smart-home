@@ -22,6 +22,7 @@ const mapping = [
   { src: 'smart_door_lock_studio_1798329106844.jpg', out: 'prod-lock.webp', width: 720, height: 720, fit: 'cover' },
   { src: 'smart_motion_sensor_studio_1798329105887.jpg', out: 'prod-sensor.webp', width: 720, height: 720, fit: 'cover' },
   { src: 'smoke_detector_studio_1798329106554.jpg', out: 'prod-smoke.webp', width: 720, height: 720, fit: 'cover' },
+  { src: 'minimalist_monochrome_profile_portrait_1798491172324.jpg', out: 'editorial-portrait.webp', width: 800, height: 800, fit: 'cover' },
 ];
 
 async function run() {

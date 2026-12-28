@@ -11,6 +11,7 @@ import prodCamera from '../assets/images/prod-camera.webp';
 import prodLock from '../assets/images/prod-lock.webp';
 import prodSensor from '../assets/images/prod-sensor.webp';
 import prodSmoke from '../assets/images/prod-smoke.webp';
+import editorialPortrait from '../assets/images/editorial-portrait.webp';
 
 export type ProductCategory = 'hub' | 'sensors' | 'climate' | 'security';
 
@@ -384,4 +385,5 @@ export const SHARED_IMAGES = {
   prodLock,
   prodSensor,
   prodSmoke,
+  editorialPortrait,
 };

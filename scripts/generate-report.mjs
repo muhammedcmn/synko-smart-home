@@ -391,7 +391,7 @@ async function build() {
             ['Mobil Lighthouse', '93+ / 100 / 100 / 100'],
             ['Masaüstü Lighthouse', '100 / 100 / 100 / 100'],
             ['Responsive Test', '27 / 27 PASS (0 Taşma)'],
-            ['GitHub Commit', '21+ Commit (2 Gün)'],
+            ['GitHub Commit', '25 Commit (Aralık 2026)'],
           ].map(([k, v]) =>
             new TableCell({
               width: { size: 25, type: WidthType.PERCENTAGE },
@@ -588,7 +588,7 @@ async function build() {
     bullet('SEO ve GEO Dosyaları', 'robots.txt, sitemap-index.xml, sitemap.xml (14 TR/EN URL), Open Graph görseli (og-image.png), JSON-LD şemaları ve llms.txt.'),
 
     heading2('4.3 Sürüm Kontrolü, Canlı Yayın ve Paketleme'),
-    para('Proje GitHub üzerinde herkese açık olarak barındırılmakta olup 27–28 Aralık tarihlerine yayılan 21+ anlamlı commit içermektedir. Her gönderimde GitHub Actions (.github/workflows/deploy.yml) üzerinden otomatik derlenip GitHub Pages üzerinde yayınlanmaktadır. Microsoft Teams teslimi için proje klasörü node_modules, dist, .astro ve yardımcı betikler hariç tutularak macOS/Windows uyumlu POSIX eğik çizgili (/) ZIP olarak sıkıştırılmış ve uzantısı yönerge gereği .pdf yapılmıştır (0 Türkçe karakter).'),
+    para('Proje GitHub üzerinde herkese açık olarak barındırılmakta olup 25 anlamlı commit içermektedir. Her gönderimde GitHub Actions (.github/workflows/deploy.yml) üzerinden otomatik derlenip GitHub Pages üzerinde yayınlanmaktadır. Microsoft Teams teslimi için proje klasörü node_modules, dist, .astro ve yardımcı betikler hariç tutularak macOS/Windows uyumlu POSIX eğik çizgili (/) ZIP olarak sıkıştırılmış ve uzantısı yönerge gereği .pdf yapılmıştır (0 Türkçe karakter).'),
     spacer(100),
     para('Hazırlayan: Muhammed Enes ÇİMEN — 20251129026  |  Aralık 2026', { bold: true, size: 19, color: SUB, align: AlignmentType.RIGHT }),
   );
