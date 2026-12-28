@@ -337,6 +337,22 @@ input[type='range'].synko-range:focus-visible {
   }
 }
 
+/* FAQ Accordion Reveal Animation (automatically neutralized by prefers-reduced-motion) */
+@keyframes synkoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-faq-panel]:not([hidden]) {
+  animation: synkoFadeIn var(--duration-base) var(--ease-synko);
+}
+
 /* Cross-Document View Transitions (progressively enhanced, honors reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

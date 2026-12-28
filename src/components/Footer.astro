@@ -57,7 +57,7 @@ const { lang, t } = Astro.props;
         <p class="m-0 text-sm">
           <a
             href={`mailto:${t.contact.email}`}
-            class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline"
           >
             {t.contact.email}
           </a>
@@ -70,22 +70,22 @@ const { lang, t } = Astro.props;
         <p class="synko-label m-0 mb-3 text-[var(--color-muted-on-dark)]">{t.footer.exploreTitle}</p>
         <ul class="m-0 flex list-none flex-col gap-1 p-0 text-sm">
           <li>
-            <a href={getRouteUrl('home', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+            <a href={getRouteUrl('home', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
               {t.footer.links.home}
             </a>
           </li>
           <li>
-            <a href={getRouteUrl('ecosystem', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+            <a href={getRouteUrl('ecosystem', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
               {t.footer.links.ecosystem}
             </a>
           </li>
           <li>
-            <a href={getRouteUrl('shop', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+            <a href={getRouteUrl('shop', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
               {t.footer.links.shop}
             </a>
           </li>
           <li>
-            <a href={getRouteUrl('scenarioSecurity', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+            <a href={getRouteUrl('scenarioSecurity', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
               {t.footer.links.security}
             </a>
           </li>
@@ -96,22 +96,22 @@ const { lang, t } = Astro.props;
         <p class="synko-label m-0 mb-3 text-[var(--color-muted-on-dark)]">{t.footer.infoTitle}</p>
         <ul class="m-0 flex list-none flex-col gap-1 p-0 text-sm">
           <li>
-            <a href={`${getRouteUrl('home', lang)}#faq`} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+            <a href={`${getRouteUrl('home', lang)}#faq`} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
               {t.footer.links.faq}
             </a>
           </li>
           <li>
-            <a href={getRouteUrl('contact', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
+            <a href={getRouteUrl('contact', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-surface)] no-underline hover:underline">
               {t.footer.links.contact}
             </a>
           </li>
           <li>
-            <a href={getRouteUrl('privacy', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-dark)] no-underline hover:text-[var(--color-surface)]">
+            <a href={getRouteUrl('privacy', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-muted-on-dark)] no-underline hover:text-[var(--color-surface)]">
               {t.footer.links.privacy}
             </a>
           </li>
           <li>
-            <a href={getRouteUrl('terms', lang)} class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-dark)] no-underline hover:text-[var(--color-surface)]">
+            <a href={getRouteUrl('terms', lang)} class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-muted-on-dark)] no-underline hover:text-[var(--color-surface)]">
               {t.footer.links.terms}
             </a>
           </li>
@@ -133,7 +133,7 @@ const { lang, t } = Astro.props;
             href="https://www.behance.net/gallery/259161539/SYNKO-Smart-Home-Website-Dashboard"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center text-[var(--color-muted-on-dark)] underline-offset-4 hover:text-[var(--color-surface)] hover:underline"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center text-[var(--color-muted-on-dark)] underline-offset-4 hover:text-[var(--color-surface)] hover:underline"
           >
             {t.footer.credit}
           </a>
