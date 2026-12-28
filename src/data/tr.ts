@@ -18,6 +18,12 @@ export const tr = {
     contactTitle: 'İletişim — SYNKO Akıllı Ev Danışmanlığı',
     contactDesc:
       'SYNKO akıllı ev projesi, kurulum keşfi veya teknik entegrasyon için uzman ekibimizle iletişime geçin.',
+    privacyTitle: 'Gizlilik Politikası — SYNKO Akıllı Ev',
+    privacyDesc:
+      'SYNKO akıllı ev ekosistemi gizlilik ilkeleri, yerel öncelikli veri depolama yaklaşımı ve iletişim formu bilgi güvenliği.',
+    termsTitle: 'Kullanım Koşulları — SYNKO Akıllı Ev',
+    termsDesc:
+      'SYNKO web uygulaması ve akıllı ev tanıtım platformu kullanım koşulları, referans tasarım atfı ve akademik değerlendirme notu.',
   },
   nav: {
     skipToContent: 'Ana içeriğe geç',
@@ -213,21 +219,21 @@ export const tr = {
         title: 'Gündelik Konfor',
         desc: 'Giriş karşılaması, perde otomasyonu ve akşam sahneleriyle rutinlerinizi zahmetsiz yönetin.',
         price: '€ 429',
-        href: '/magaza/',
+        href: '/magaza/?category=hub',
       },
       {
         code: '03 / 03',
         title: 'İklim & Enerji',
         desc: 'Oda bazlı hassas termostat ve enerji izleme modülleriyle ısıtma maliyetlerini düşürün.',
         price: '€ 389',
-        href: '/magaza/',
+        href: '/magaza/?category=climate',
       },
       {
         code: 'ÖZEL',
         title: 'Akıllı Aydınlatma',
         desc: 'Kablosuz döner dimmer düğmeleri ve gün ışığı senkronu ile mimari ışık tasarımı.',
         price: '€ 319',
-        href: '/ekosistem/',
+        href: '/ekosistem/#lighting',
       },
     ],
   },
@@ -276,7 +282,7 @@ export const tr = {
       },
       successTitle: 'Mesajınız başarıyla alındı.',
       successBody:
-        'Teşekkürler. Proje ekibimiz talebinizi inceledi ve en kısa sürede e-posta adresinize dönüş yapacaktır.',
+        'Teşekkürler. Talebiniz ekibimize iletildi; inceleme sonrası en kısa sürede e-posta adresinize dönüş yapacağız.',
       reset: 'Yeni Mesaj Yaz',
     },
   },
@@ -326,6 +332,43 @@ export const tr = {
         answer:
           'İhtiyacınıza uygun hazır senaryo paketini inceleyebilir veya iletişim formundan ücretsiz keşif ve kurulum teklifi talep edebilirsiniz.',
         hasCta: false,
+      },
+    ],
+  },
+  legal: {
+    updatedLabel: 'Son güncelleme: Aralık 2026',
+    privacyHeading: 'Gizlilik Politikası',
+    privacyIntro:
+      'SYNKO, yerel öncelikli (local-first) akıllı ev mimarisiyle kullanıcı gizliliğini temel tasarım ilkesi olarak benimser.',
+    privacySections: [
+      {
+        title: '1. Toplanan Bilgiler ve Akademik Demo Kapsamı',
+        text: 'Bu web sitesi akademik değerlendirme amacıyla hazırlanmıştır. İletişim formuna girilen bilgiler herhangi bir sunucuya gönderilmez, üçüncü taraflarla paylaşılmaz ve yalnızca tarayıcı tarafında doğrulama simülasyonu için kullanılır.',
+      },
+      {
+        title: '2. Yerel Öncelikli (Local-First) Veri Güvenliği',
+        text: 'SYNKO donanım ekosisteminde kamera kayıtları, hareket sensörü olayları ve otomasyon rutinleri bulut sunucular yerine AES-256 şifrelemeyle doğrudan ev içi hub üzerinde saklanır.',
+      },
+      {
+        title: '3. Çerezler ve Takip Teknolojileri',
+        text: 'Sitede reklam amaçlı çerez, kullanıcı profilleme veya üçüncü taraf izleme betiği kullanılmamaktadır. Dil tercihi doğrudan URL yapısı (/ ve /en/) üzerinden yönetilir.',
+      },
+    ],
+    termsHeading: 'Kullanım Koşulları',
+    termsIntro:
+      'SYNKO Akıllı Ev web sitesini kullanırken geçerli olan genel koşullar ve tasarım atfı aşağıda özetlenmiştir.',
+    termsSections: [
+      {
+        title: '1. Projenin Niteliği',
+        text: 'Bu uygulama Web Tasarımının Temelleri dersi final sınavı kapsamında geliştirilmiş statik bir arayüz projesidir. Sitede yer alan cihaz fiyatları (€) ve stok durumları temsili tanıtım verileridir.',
+      },
+      {
+        title: '2. Referans Tasarım ve Fikri Mülkiyet Atfı',
+        text: 'Arayüz dili ve yerleşim kurgusu, Behance üzerinde herkese açık olarak paylaşılan Yana Meshko’ya ait “SYNKO — Smart Home Website & Dashboard” çalışmasından akademik eğitim amacıyla esinlenerek kodlanmıştır.',
+      },
+      {
+        title: '3. Sorumluluk Sınırı ve İletişim',
+        text: 'Sitedeki interaktif oda paneli ve bütçe hesaplayıcı örnek simülasyonlardır. Görüş ve bildirimler için İletişim sayfasındaki demo formunu veya README bağlantısını kullanabilirsiniz.',
       },
     ],
   },

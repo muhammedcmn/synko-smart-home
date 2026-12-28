@@ -20,6 +20,12 @@ export const en: Dictionary = {
     contactTitle: 'Contact — SYNKO Smart Home Consultation',
     contactDesc:
       'Reach out to the SYNKO team for smart home planning, installation quotes, or technical integration questions.',
+    privacyTitle: 'Privacy Policy — SYNKO Smart Home',
+    privacyDesc:
+      'SYNKO smart home privacy principles, local-first data storage approach, and contact form data handling notice.',
+    termsTitle: 'Terms of Use — SYNKO Smart Home',
+    termsDesc:
+      'Terms of use, design attribution, and academic demonstration scope for the SYNKO Smart Home web application.',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -215,21 +221,21 @@ export const en: Dictionary = {
         title: 'Everyday Comfort',
         desc: 'Coordinate welcome lighting, shading automation, and calm evening routines effortlessly.',
         price: '€ 429',
-        href: '/en/shop/',
+        href: '/en/shop/?category=hub',
       },
       {
         code: '03 / 03',
         title: 'Climate & Energy',
         desc: 'Lower heating costs with room-by-room precision thermostats and live power telemetry.',
         price: '€ 389',
-        href: '/en/shop/',
+        href: '/en/shop/?category=climate',
       },
       {
         code: 'CUSTOM',
         title: 'Smart Lighting',
         desc: 'Sculpt architectural lighting with wireless rotary dimmers and daylight synchronization.',
         price: '€ 319',
-        href: '/en/ecosystem/',
+        href: '/en/ecosystem/#lighting',
       },
     ],
   },
@@ -278,7 +284,7 @@ export const en: Dictionary = {
       },
       successTitle: 'Your message has been received.',
       successBody:
-        'Thank you. Our consultation team has logged your inquiry and will reply via email shortly.',
+        'Thank you. Your inquiry has been received; our consultation team will review it and reply via email shortly.',
       reset: 'Send Another Message',
     },
   },
@@ -328,6 +334,43 @@ export const en: Dictionary = {
         answer:
           'Browse our ready-made scenario bundles or use the contact form to request a custom consultation and room-by-room hardware quote.',
         hasCta: false,
+      },
+    ],
+  },
+  legal: {
+    updatedLabel: 'Last updated: December 2026',
+    privacyHeading: 'Privacy Policy',
+    privacyIntro:
+      'SYNKO treats user privacy as a foundational architectural principle through local-first smart home processing.',
+    privacySections: [
+      {
+        title: '1. Data Collection & Academic Demo Scope',
+        text: 'This website was created for academic evaluation. Information entered into the contact form is never transmitted to a server or shared with third parties; it is used solely for client-side validation simulation.',
+      },
+      {
+        title: '2. Local-First Hardware Privacy',
+        text: 'In the SYNKO hardware ecosystem, camera recordings, motion events, and automation routines remain encrypted (AES-256) on the local hub inside the home rather than in external cloud storage.',
+      },
+      {
+        title: '3. Cookies & Tracking',
+        text: 'No advertising cookies, user profiling, or third-party tracking scripts are used on this site. Language preference is handled cleanly via URL routes (/ and /en/).',
+      },
+    ],
+    termsHeading: 'Terms of Use',
+    termsIntro:
+      'The following general terms and design attribution govern the use of the SYNKO Smart Home website.',
+    termsSections: [
+      {
+        title: '1. Project Scope',
+        text: 'This application is a static web interface developed for the Fundamentals of Web Design final exam. Device prices (€) and availability notices are illustrative demonstration data.',
+      },
+      {
+        title: '2. Reference Design & Attribution',
+        text: 'The visual language and layout direction are adapted for academic study from Yana Meshko’s publicly viewable Behance case study, “SYNKO — Smart Home Website & Dashboard”.',
+      },
+      {
+        title: '3. Limitations & Contact',
+        text: 'The interactive room dashboard and budget estimator operate as client-side simulations. For inquiries, please use the demo contact form or the GitHub repository link.',
       },
     ],
   },

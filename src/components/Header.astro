@@ -202,10 +202,19 @@ const enUrl = getAlternateUrl(routeKey, 'en');
 </header>
 
 <script>
+  const headerEl = document.querySelector('header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-menu-drawer');
   const iconOpen = document.getElementById('icon-hamburger');
   const iconClose = document.getElementById('icon-close');
+
+  function getFocusableInHeader(): HTMLElement[] {
+    if (!headerEl) return [];
+    const selector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(headerEl.querySelectorAll<HTMLElement>(selector)).filter(
+      (el) => el.offsetParent !== null
+    );
+  }
 
   function setMenuOpen(open: boolean) {
     if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
@@ -219,6 +228,7 @@ const enUrl = getAlternateUrl(routeKey, 'en');
     drawer.hidden = !open;
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
   toggleBtn?.addEventListener('click', () => {
@@ -230,10 +240,37 @@ const enUrl = getAlternateUrl(routeKey, 'en');
     }
   });
 
+  // Keyboard accessibility: Escape closes drawer & Tab stays trapped inside open mobile menu
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+    const isOpen = toggleBtn?.getAttribute('aria-expanded') === 'true';
+    if (!isOpen) return;
+
+    if (e.key === 'Escape') {
       setMenuOpen(false);
-      toggleBtn.focus();
+      toggleBtn?.focus();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = getFocusableInHeader();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (e.shiftKey && (active === first || !headerEl?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !headerEl?.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768 && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
     }
   });
 
