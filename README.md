@@ -4,6 +4,7 @@ Minimalist, responsive, bilingual (**Turkish & English**) smart home web applica
 
 - **Live Site:** https://muhammedcmn.github.io/synko-smart-home/
 - **GitHub Repository:** https://github.com/muhammedcmn/synko-smart-home
+- **Walkthrough Video (YouTube):** https://youtu.be/2V3NkKCm2Xo
 - **Reference Design:** [SYNKO — Smart Home Website & Dashboard](https://www.behance.net/gallery/259161539/SYNKO-Smart-Home-Website-Dashboard) by **Yana Meshko** (Behance)
 
 ## Features
